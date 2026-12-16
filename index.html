@@ -385,7 +385,7 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
       <tr><td>SUB · EXE · RST · PREV</td><td><kbd>S</kbd> · <kbd>X</kbd> (or <kbd>G</kbd>) · <kbd>R</kbd> · <kbd>P</kbd></td></tr>
       <tr><td>MOV · COMP</td><td><kbd>M</kbd> · <kbd>K</kbd></td></tr>
       <tr><td>SI/P · SO/P · USER · USER</td><td><kbd>I</kbd> · <kbd>O</kbd> · <kbd>U</kbd> · <kbd>Y</kbd></td></tr>
-      <tr><td>Fix what you typed</td><td><kbd>Backspace</kbd> deletes the last digit; <kbd>Delete</kbd> clears all the digits you typed (address or hex code)</td></tr>
+      <tr><td>Fix a value</td><td><kbd>Backspace</kbd> deletes the last digit; <kbd>Delete</kbd> clears the whole value (to 00 for a hex code or register). Both also work on a byte or register already stored, so you can rewrite an old program</td></tr>
     </table></div>
   </div>
 
@@ -612,7 +612,7 @@ class Monitor {
     this.mem.fill(0xFF, 0, RAM_START);                 // ROM area reads FFH; user RAM starts empty (00H)
     this.cpu = new CPU8085(this.mem);
     this.saved = { A: 0, B: 0, C: 0, D: 0, E: 0, H: 0, L: 0, PSW: 0x00, SP: 0xFFFF, PC: 0x0000 };
-    this.status = "ready";      // ready | running | halted
+    this.status = "ready";      // ready | running
     this.lastStop = null;
     this.runStart = null;       // registers, flags and RAM as the last run began, to show what it changed
     this.flash = null;
@@ -643,7 +643,7 @@ class Monitor {
   }
   shown(stored) { return this.edit !== null ? this.edit : stored; }    // a value being typed replaces the stored one
   render() {
-    if (this.status !== "ready") return;                                 // running or halted: the display keeps its picture
+    if (this.status !== "ready") return;                                 // running: the display keeps its picture
     const st = this.state;
     let d;
     if (st in PROMPT) d = this.text(PROMPT[st]);
@@ -669,19 +669,21 @@ class Monitor {
     Object.assign(this.saved, { PSW: c.flagsByte(), SP: c.SP, PC: c.PC });
   }
 
-  /* Typing a value: hex digits shift in, Backspace removes one, Delete removes all. Returns true if handled. */
-  editKey(k, width) {
-    if (isHex(k)) { this.typed = (this.typed + k).slice(-width); this.edit = parseInt(this.typed, 16); }
-    else if (k === "BKSP") { this.typed = this.typed.slice(0, -1); this.edit = this.typed ? parseInt(this.typed, 16) : null; }
-    else if (k === "DEL") this.clearEdit();
+  /* Typing a value: hex digits shift in. Backspace removes the last digit and Delete clears the value to 00,
+     also on a byte or register already stored, so an old program can be rewritten in place. Returns true if handled. */
+  editKey(k, width, stored) {
+    if (isHex(k)) this.typed = (this.typed + k).slice(-width);
+    else if (k === "BKSP") this.typed = (this.edit === null ? (width === 4 ? H4(stored) : H2(stored)) : this.typed).slice(0, -1);
+    else if (k === "DEL") this.typed = "";
     else return false;
+    this.edit = this.typed ? parseInt(this.typed, 16) : 0;
     return true;
   }
 
   key(k) {
     if (this.log.push(k) > LOG_MAX) this.log.shift();
     if (k === "RST") { this.reset(); return; }
-    if (this.status !== "ready") return;                                 // while running or halted only RST works
+    if (this.status !== "ready") return;                                 // while a program runs only RST works
     if (k === "ESC") { this.back(); this.render(); return; }             // ESC goes back to Command: from anywhere
     const st = this.state, hex = isHex(k), step = STEP[k];
     switch (st) {
@@ -717,7 +719,7 @@ class Monitor {
         }
         break;
       case "mem":
-        if (this.editKey(k, 2)) break;
+        if (this.editKey(k, 2, this.mem[this.addr])) break;
         if (step) {
           if (this.edit !== null) {
             if (this.addr < RAM_START) { this.showFlash("  Err"); this.clearEdit(); return; }   // ROM cannot be changed
@@ -729,7 +731,7 @@ class Monitor {
         break;
       case "reg": {
         const name = REG_ORDER[this.ri];
-        if (this.editKey(k, WIDE.has(name) ? 4 : 2)) break;
+        if (this.editKey(k, WIDE.has(name) ? 4 : 2, this.saved[name])) break;
         if (step) {
           if (this.edit !== null) this.saved[name] = this.edit;
           this.clearEdit();
@@ -768,10 +770,9 @@ class Monitor {
     const why = this.cpu.stop;
     this.lastStop = { why, pc: this.cpu.stopAt, steps: this.runSteps };
     this.saveCpu();                                                     // however the run ends (RST n or HLT), the register view shows its results
-    if (why === "HLT") { this.status = "halted"; return; }              // the display keeps its picture; RST leaves the halt
     this.status = "ready";
     this.state = "cmd";
-    if (why.startsWith("RST")) this.render();                          // RST n: back to the monitor
+    if (why === "HLT" || why.startsWith("RST")) this.render();         // HLT or RST n: back to CoMMAnd: with the results saved
     else this.showFlash("Err " + why.slice(4));                         // unknown opcode
   }
   singleStep() {
