@@ -237,7 +237,7 @@ main { display: grid; grid-template-columns: minmax(0, 680px) minmax(320px, 1fr)
 /* ⤵ key into the kit: the last column takes the room the others leave */
 .hextable td.kin { padding: 3px 10px; text-align: center; }
 .keyin { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  width: 100%; max-width: 14em; height: 27px; padding: 0 12px; border: 1px solid rgb(var(--glow) / .38); border-radius: 999px;
+  width: 100%; max-width: 15.5em; height: 27px; padding: 0 12px; border: 1px solid rgb(var(--glow) / .38); border-radius: 999px;
   background: linear-gradient(180deg, rgb(var(--glow) / .17), rgb(var(--glow) / .05)) var(--panel); color: var(--accent);
   font: 600 12.5px "Segoe UI", Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .2s, color .2s; }
 .keyin::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-110%);       /* a shine sweeps across */
@@ -258,10 +258,11 @@ main { display: grid; grid-template-columns: minmax(0, 680px) minmax(320px, 1fr)
 .keyin.nope-a { animation: keynope-a .45s ease; } .keyin.nope-b { animation: keynope-b .45s ease; }
 @keyframes keynope-a { 20%, 60% { transform: translateX(-4px); border-color: var(--bad); color: var(--bad); } 40%, 80% { transform: translateX(4px); border-color: var(--bad); color: var(--bad); } }
 @keyframes keynope-b { 20%, 60% { transform: translateX(-4px); border-color: var(--bad); color: var(--bad); } 40%, 80% { transform: translateX(4px); border-color: var(--bad); color: var(--bad); } }
-@media (max-width: 480px) {                                     /* a phone: tighter cells, and ⤵ says just "Key in" */
+.hexwrap { container: hexwrap / inline-size; }                 /* the label follows the table's own width: a phone, or the narrow panel beside the kit */
+@container hexwrap (max-width: 430px) {                          /* no room for "Hex Code into the kit": tighter cells, and ⤵ says "Hex in" */
   .keyin .lbx { display: none; } .keyin { padding: 0 9px; gap: 5px; }
   .hextable td, .hextable th { padding: 4px 5px; } .hextable td.mono { padding-right: 8px; } .hextable td.kin { padding: 3px 5px; } }
-@media (max-width: 350px) { .keyin:not(.done) .lb { display: none; } }          /* the smallest phones: the ⤵ alone */
+@container hexwrap (max-width: 300px) { .keyin:not(.done) .lb { display: none; } }   /* narrower still: the ⤵ alone */
 .flychip { position: fixed; left: 0; top: 0; z-index: 30; padding: 2px 8px; border-radius: 7px; pointer-events: none;
   font: 700 14px Consolas, monospace; color: #fff; background: rgb(var(--glow)); box-shadow: 0 0 16px rgb(var(--glow) / .8); }
 .sorth:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 3px rgb(var(--glow) / .55); border-radius: 4px; }
@@ -314,7 +315,7 @@ td.hex { font-family: Consolas, monospace; font-weight: 700; color: var(--accent
 @media (max-width: 600px) { .memrow { gap: 6px; } .memrow .btn { padding: 7px 10px; } .memrow .nav { padding: 7px 9px; } .memrow #clearall { min-width: 6.4em; } }
 .kv { font-size: 13px; margin: 4px 0; } .kv .mono { font-weight: 700; }
 .memwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-4); }
-.memtable { width: 100%; min-width: 290px; table-layout: fixed; border-collapse: collapse; margin: 0;
+.memtable { width: 100%; min-width: 268px; table-layout: fixed; border-collapse: collapse; margin: 0;
   font: clamp(10.5px, 2.8vw, 12.5px)/1.75 Consolas, "Courier New", monospace; }
 .memtable th, .memtable td { border: 0; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 1px 0; text-align: center; }
 .memtable thead th { background: var(--th-bg); color: var(--th-ink); font-weight: 600; }
@@ -500,9 +501,9 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
       </div>
       <span class="small" id="hexcount"></span>
     </div>
-    <p class="small hexnote" id="hexnote" role="status">Point at or tap an instruction to see what it does. <b>⤵ Key into the kit</b> types its hex code on the kit while the kit shows a memory address.</p>
-    <div class="tablewrap"><table class="hextable" id="hextable" aria-label="8085 hex codes">
-      <thead><tr><th aria-sort="ascending"><button type="button" class="sorth on" data-sort="code" title="Sort by hex code (click again to reverse)">Hex <span class="sortic" aria-hidden="true"><i></i><i></i></span></button></th><th aria-sort="none"><button type="button" class="sorth" data-sort="name" title="Sort by name, A to Z (click again to reverse)">Instruction <span class="sortic" aria-hidden="true"><i></i><i></i></span></button></th><th>Bytes</th><th><span class="vh">Key into the kit</span></th></tr></thead>
+    <p class="small hexnote" id="hexnote" role="status">Point at or tap an instruction to see what it does. <b>⤵ Hex Code into the kit</b> types that hex code on the kit while the kit shows a memory address.</p>
+    <div class="tablewrap hexwrap"><table class="hextable" id="hextable" aria-label="8085 hex codes">
+      <thead><tr><th aria-sort="ascending"><button type="button" class="sorth on" data-sort="code" title="Sort by hex code (click again to reverse)">Hex <span class="sortic" aria-hidden="true"><i></i><i></i></span></button></th><th aria-sort="none"><button type="button" class="sorth" data-sort="name" title="Sort by name, A to Z (click again to reverse)">Instruction <span class="sortic" aria-hidden="true"><i></i><i></i></span></button></th><th>Bytes</th><th><span class="vh">Hex Code into the kit</span></th></tr></thead>
       <tbody id="hexbody"></tbody>
     </table></div>
   </div>
@@ -711,7 +712,8 @@ class Monitor {
     this.saved = { A: 0, B: 0, C: 0, D: 0, E: 0, H: 0, L: 0, PSW: 0x00, SP: 0xFFFF, PC: 0x0000 };
     this.status = "ready";      // ready | running
     this.lastStop = null;
-    this.runStart = null;       // registers, flags and RAM as the last run began, to show what it changed
+    this.runStart = null;       // registers, flags and RAM as the last run began...
+    this.runEnd = null;         // ...and as it ended: the page marks in red what that run changed
     this.flash = null;
     this.log = [];              // last keys, for debugging
     this.reset();
@@ -765,6 +767,14 @@ class Monitor {
     for (const n of "ABCDEHL") this.saved[n] = c.r[n];
     Object.assign(this.saved, { PSW: c.flagsByte(), SP: c.SP, PC: c.PC });
   }
+  /* A register stored from the keypad (SUB → ENTER → SO/P → ENTER): kept for the next run and put in the CPU now,
+     so the Inside the 8085 tab shows it at once. */
+  setReg(name, v) {
+    this.saved[name] = v;
+    const c = this.cpu;
+    if (name === "PSW") c.setFlagsByte(v); else if (WIDE.has(name)) c[name] = v; else c.r[name] = v;
+  }
+  snap() { const c = this.cpu; return { r: { ...c.r }, f: { ...c.f }, PSW: c.flagsByte(), SP: c.SP, PC: c.PC, mem: this.mem.slice(RAM_START) }; }
 
   /* Typing a value: hex digits shift in. Backspace removes the last digit and Delete clears the value to 00,
      also on a byte or register already stored, so an old program can be rewritten in place. Returns true if handled. */
@@ -830,7 +840,7 @@ class Monitor {
         const name = REG_ORDER[this.ri];
         if (this.editKey(k, WIDE.has(name) ? 4 : 2, this.saved[name])) break;
         if (step) {
-          if (this.edit !== null) this.saved[name] = this.edit;
+          if (this.edit !== null) this.setReg(name, this.edit);
           this.clearEdit();
           this.ri = (this.ri + step + REG_ORDER.length) % REG_ORDER.length;
         }
@@ -847,7 +857,7 @@ class Monitor {
     this.loadCpuFromSaved();
     const c = this.cpu;
     c.PC = addr; c.stop = null;
-    this.runStart = { r: { ...c.r }, f: { ...c.f }, PSW: c.flagsByte(), SP: c.SP, PC: addr, mem: this.mem.slice(RAM_START) };
+    this.runStart = this.snap(); this.runEnd = null;
     this.runSteps = 0;
     this.lastStop = null;
     if (this.mode === "single") { this.state = "step"; this.render(); return; }
@@ -867,6 +877,7 @@ class Monitor {
     const why = this.cpu.stop;
     this.lastStop = { why, pc: this.cpu.stopAt, steps: this.runSteps };
     this.saveCpu();                                                     // however the run ends (RST n or HLT), the register view shows its results
+    this.runEnd = this.snap();
     this.status = "ready";
     this.state = "cmd";
     if (why === "HLT" || why.startsWith("RST")) this.render();         // HLT or RST n: back to CoMMAnd: with the results saved
@@ -876,6 +887,7 @@ class Monitor {
     this.runSteps++;
     const ok = this.cpu.step();
     this.saveCpu();
+    this.runEnd = this.snap();
     if (!ok) { this.lastStop = { why: this.cpu.stop, pc: this.cpu.stopAt, steps: this.runSteps }; this.state = "cmd"; }
   }
 }
@@ -1127,28 +1139,32 @@ function setVal(box, text) {                        // a register or flag value;
   v.textContent = text;
   if (!first) fx(box, "glow");
 }
+/* Red: the last run changed it, and it still holds what the run left. A value you change yourself afterwards
+   (keypad, ⤵, Fill memory for me) is yours, not the run's. */
+const memByRun = a => { const s = kit.runStart, e = kit.runEnd, i = a - RAM_START;
+  return !!e && i >= 0 && kit.mem[a] === e.mem[i] && e.mem[i] !== s.mem[i]; };
 function drawCpu() {
-  const c = kit.cpu, s = kit.runStart;                // s: the state when the last run began; red marks what that run changed
-  const mark = (el, changed) => el.classList.toggle("chg", !!s && changed);
+  const c = kit.cpu, s = kit.runStart, e = kit.runEnd;
+  const now = { r: c.r, f: c.f, SP: c.SP, PC: c.PC, PSW: c.flagsByte() };          // the same shape as the run's snapshots
+  const mark = (el, get) => el.classList.toggle("chg", !!e && get(now) === get(e) && get(e) !== get(s));
   for (const n of REG_NAMES) {
-    const wide = n.length === 2, v = wide ? c[n] : c.r[n];
-    setVal(boxes[n], wide ? H4(v) : H2(v));
-    mark(boxes[n], s && v !== (wide ? s[n] : s.r[n]));
+    const get = n.length === 2 ? x => x[n] : x => x.r[n];
+    setVal(boxes[n], n.length === 2 ? H4(get(now)) : H2(get(now)));
+    mark(boxes[n], get);
   }
   for (const f of FLAGS) {
     setVal(boxes[f], String(c.f[f]));
     boxes[f].classList.toggle("on", c.f[f] === 1);
-    mark(boxes[f], s && c.f[f] !== s.f[f]);
+    mark(boxes[f], x => x.f[f]);
   }
-  const psw = c.flagsByte();
-  setText(boxes.PSW, H2(psw) + "H");
-  mark(boxes.PSW, s && psw !== s.PSW);
+  setText(boxes.PSW, H2(now.PSW) + "H");
+  mark(boxes.PSW, x => x.PSW);
   for (const [p, hi, lo] of PAIR_UI) {
-    const v = c.r[hi] << 8 | c.r[lo];
-    setText(boxes[p], H4(v));
-    mark(boxes[p], s && v !== (s.r[hi] << 8 | s.r[lo]));
+    const get = x => x.r[hi] << 8 | x.r[lo];
+    setText(boxes[p], H4(get(now)));
+    mark(boxes[p], get);
   }
-  const hl = c.rp("H"), mChanged = !!s && hl >= RAM_START && s.mem[hl - RAM_START] !== kit.mem[hl];
+  const hl = c.rp("H"), mChanged = memByRun(hl);
   setHtml(boxes.M, hl >= RAM_START ? `(${H4(hl)}H) = <span class="mono${mChanged ? " chg" : ""}">${H2(kit.mem[hl])}</span>`
                                    : `<span class="mono">--</span> <span class="small">(HL points to ROM)</span>`);
   drawMem();
@@ -1164,7 +1180,7 @@ const rowHeads = [...memtable.tBodies[0].rows].map(tr => tr.cells[0]);
 const memCells = [...memtable.tBodies[0].querySelectorAll("td")];
 let memStart = -1, selAddr = null, marked = [];      // memStart: the address of the first row shown
 function drawMem() {
-  const from = parseInt(memfrom.value, 16), s = kit.runStart;
+  const from = parseInt(memfrom.value, 16);
   const start = (isNaN(from) ? RAM_START : from) & 0xFFF0;
   const moved = start !== memStart;
   if (moved) { memStart = start; rowHeads.forEach((th, r) => { th.textContent = H4((start + r * COLS) & 0xFFFF) + "H"; }); }
@@ -1173,7 +1189,7 @@ function drawMem() {
     if (moved) { td.dataset.a = a; td.textContent = v; }
     else if (td.textContent !== v) { td.textContent = v; fx(td, "glow"); }
     td.classList.toggle("pc", a === kit.cpu.PC);
-    td.classList.toggle("chg", !!s && a >= RAM_START && s.mem[a - RAM_START] !== kit.mem[a]);
+    td.classList.toggle("chg", memByRun(a));
   });
   markSel();
 }
@@ -1332,7 +1348,7 @@ const OPS = [
   ["D", "Key in hex codes from the Hex codes tab", ["On the kit: {RST} → {SUB} → {Enter} → `Memory?` → {Enter} → `Addr` → [start address] → {Enter}",
     "Open the <b>Hex codes</b> tab and search by name, hex code or what it does: [MVI A], [3E] or [jump if zero] → pick a suggestion",
     "Point at (or tap) an instruction to see what it does; <b>▲▼</b> beside <b>Hex</b> or <b>Instruction</b> sorts the table",
-    "<b>⤵ Key into the kit</b> → the hex code is stored and the kit moves to the next address",
+    "<b>⤵ Hex Code into the kit</b> (on a phone <b>⤵ Hex in</b>) → the hex code is stored and the kit moves to the next address",
     "A 2- or 3-byte instruction: key in its data on the kit → [data] → {Enter} (two bytes: low byte first)",
     "Repeat 2–5 for every instruction, then run the program as in <b>A</b> (steps 5–6)"]]];
 const RUN = "{RST} → {SUB} → {Enter} → {Enter} → [hex codes] → {Enter} → {ESC} → {EXE} → {Enter} → {Enter} → [start address] → {Enter}";
@@ -1361,8 +1377,8 @@ const ALSO = { MOV: "move copy", MVI: "move load immediate", LXI: "load pair imm
   RAR: "rotate shift right", CMA: "complement not invert", STC: "set carry", CMC: "complement carry", PUSH: "stack save", POP: "stack restore",
   XTHL: "stack exchange", SPHL: "stack pointer", HLT: "halt stop end", NOP: "no operation", IN: "input port", OUT: "output port",
   EI: "interrupt enable", DI: "interrupt disable", RIM: "interrupt serial", SIM: "interrupt serial", RST: "restart", PCHL: "jump" };
-const PLACE = /\b(data16|data|addr|port)\b/g;
-const KEYIN_LABEL = 'Key in<span class="lbx">to the kit</span>';     // "Key into the kit"; a phone shows "Key in"                            // operand names: not search words
+const PLACE = /\b(data16|data|addr|port)\b/g;                            // operand names: not search words
+const KEYIN_LABEL = 'Hex<span class="lbx"> Code</span> in<span class="lbx">to the kit</span>';   // "Hex Code into the kit"; a narrow table shows "Hex in"
 const prefixOf = mn => mn.match(/^(J|C|R)(NZ|Z|NC|C|PO|PE|P|M)$/) ? { J: "jump branch", C: "call subroutine", R: "return" }[mn[0]] : "";
 const sheet = OPCODE_SHEET.map((o, i) => {
   const mn = o.name.split(" ")[0];
@@ -1371,8 +1387,8 @@ const sheet = OPCODE_SHEET.map((o, i) => {
       .toLowerCase().replace(PLACE, "").split(/[^a-z0-9]+/).filter(Boolean) };
 });
 hexBody.innerHTML = sheet.map(o => `<tr data-i="${o.i}"><td class="hx">${H2(o.code)}</td><td class="mono">${o.name}</td><td>${o.bytes}</td>` +
-  `<td class="kin"><button class="keyin" type="button" data-i="${o.i}" title="Key ${H2(o.code)} into the kit" aria-label="Key in ${H2(o.code)}, ${o.name}, into the kit">` +
-  `<span class="ar" aria-hidden="true">⤵</span><span class="lb">${KEYIN_LABEL}</span></button></td></tr>`).join("");
+  `<td class="kin"><button class="keyin" type="button" data-i="${o.i}" title="Types ${H2(o.code)} on the kit and presses ENTER">` +
+  `<span class="ar" aria-hidden="true">⤵</span><span class="lb">${KEYIN_LABEL}</span><span class="vh">: ${H2(o.code)} ${o.name}</span></button></td></tr>`).join("");
 sheet.forEach(o => { o.row = hexBody.rows[o.i]; });
 function hexSearch(q) {                                  // the best match first: the hex code, then the instruction's name, then what it does
   const words = q.toLowerCase().replace(PLACE, "").split(/[\s,]+/).filter(Boolean), flat = words.join(" ");
