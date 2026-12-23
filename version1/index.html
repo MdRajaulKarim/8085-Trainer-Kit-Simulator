@@ -1714,7 +1714,7 @@ for (const el of [reportMail, reportGh, newestBtn]) {
   el.addEventListener("focus", () => showInfo(el)); el.addEventListener("blur", hideInfo);
 }
 addEventListener("scroll", hideInfo, { passive: true });
-newestBtn.href = LIVE_URL + "version2/";
+newestBtn.href = LIVE_URL;
 if (location.origin + location.pathname.replace(/index\.html$/, "") === LIVE_URL) {   // this page is the main link, so it is the newest
   $("newestlbl").textContent = "This is the latest version"; newestBtn.querySelector(".ico").textContent = "✓";
   newestBtn.dataset.info = "You are using the latest version.";
