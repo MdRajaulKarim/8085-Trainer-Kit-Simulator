@@ -107,7 +107,7 @@
      "name": "Do I need to install anything?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from the releases page."
+      "text": "No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from GitHub."
      }
     },
     {
@@ -131,7 +131,7 @@
      "name": "Where should I put my program in memory?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Start your program at 8000H, as on the lab kit; all the lab programs start there. In this simulator every address from 0000H to FFFFH can be changed."
+      "text": "Start your program at 8000H, as on the lab kit; 37 of the 39 lab programs start there (9A starts at 8008H and 9B at 8009H). In this simulator every address from 0000H to FFFFH can be changed."
      }
     },
     {
@@ -501,28 +501,39 @@ table.keysinfo tr.next td { background: var(--note-bg); color: var(--note-ink); 
 .btn.done { background: #2e7d32; border-color: #2e7d32; color: #fff; }
 a.btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
-/* ---------- feedback and versions: two lively buttons; Report opens its two choices on hover (or a tap) ---------- */
-.fbrow { gap: 10px; }
-.fbbtn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px;
+/* ---------- feedback and versions: three lively buttons; Report opens its two choices on hover (or a tap), About its text on a click ---------- */
+.fbwrap { container: fbwrap / inline-size; }
+.fbrow { gap: 10px; flex-wrap: nowrap; }              /* always one line: see the two @container rules below */
+.fbbtn { white-space: nowrap; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 15px; border-radius: 999px;
   border-color: rgb(var(--glow) / .4); background: linear-gradient(180deg, rgb(var(--glow) / .14), rgb(var(--glow) / .04)) var(--panel); }
 .fbbtn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-110%);     /* a shine sweeps across */
   background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / .45) 50%, transparent 75%); transition: transform .6s ease; }
-.fbbtn:hover::after, .fbbtn:focus-visible::after, #reportbtn[aria-expanded="true"]::after { transform: translateX(110%); }
+.fbbtn:hover::after, .fbbtn:focus-visible::after, .fbbtn[aria-expanded="true"]::after { transform: translateX(110%); }
 .fbbtn .ico { display: inline-block; font-size: 15px; line-height: 1; }
 .fbbtn:hover .flag, #reportbtn[aria-expanded="true"] .flag { animation: flagwave .9s ease-in-out infinite; }
 .fbbtn:hover .arrow { animation: nudge .8s ease-in-out infinite; }
+.fbbtn:hover .info { animation: infopop .8s ease-in-out infinite; }
+@keyframes infopop { 50% { transform: scale(1.22); } }
 @keyframes flagwave { 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
 @keyframes nudge { 50% { transform: translateX(-3px); } }        /* the arrow points back, to the older version */
 .fbbtn .caret { font-size: 10px; opacity: .7; transition: transform .25s; }
-#reportbtn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(var(--glow) / .16), 0 6px 18px -8px rgb(var(--glow) / .6); }
-#reportbtn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.fbbtn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(var(--glow) / .16), 0 6px 18px -8px rgb(var(--glow) / .6); }
+.fbbtn[aria-expanded="true"] .caret { transform: rotate(180deg); }
 .tab.on .fbrow > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) .15s backwards; }
-.tab.on .fbrow > :nth-child(2) { animation-delay: .27s; }
-.reportbox { position: relative; width: min(260px, 100%); margin: 12px 0 4px; padding: 6px; border: 1px solid rgb(var(--glow) / .45);   /* opens below the button */
-  border-radius: 14px; background: var(--panel); transform-origin: 30px -8px; box-shadow: 0 16px 32px -14px var(--shadow), 0 0 20px rgb(var(--glow) / .22); }
-.reportbox::before { content: ""; position: absolute; left: 26px; top: -7px; width: 12px; height: 12px; background: var(--panel); transform: rotate(45deg);
+.tab.on .fbrow > :nth-child(2) { animation-delay: .27s; } .tab.on .fbrow > :nth-child(3) { animation-delay: .39s; }
+@container fbwrap (max-width: 560px) { .fbrow { gap: 6px; } .fbbtn { gap: 6px; padding: 0 8px; font-size: 12.5px; } }        /* a laptop's tab panel */
+@container fbwrap (max-width: 483px) {                          /* a phone: Report, Previous, About, sharing the width */
+  .fbbtn { padding: 0 11px; font-size: 13px; } .fbbtn .more { display: none; }
+  .fbbtn .cap { display: inline-block; } .fbbtn .cap::first-letter { text-transform: uppercase; }
+  .fbrow > * { flex: 1 1 auto; } .fbh .fbbtn { width: 100%; } }
+@container fbwrap (max-width: 295px) { .fbbtn { gap: 5px; padding: 0 6px; } }                                                /* the narrowest phones */
+.tab h3.fbh { display: flex; margin: 0; font: inherit; color: inherit; }
+.reportbox { position: relative; width: min(260px, 100%); margin: 12px 0 4px; padding: 6px; }                                         /* opens below the button */
+.reportbox, .infotip { border: 1px solid rgb(var(--glow) / .45); border-radius: 14px; background: var(--panel); transform-origin: 30px -8px;     /* the report choices and the messages look alike */
+  box-shadow: 0 16px 32px -14px var(--shadow), 0 0 20px rgb(var(--glow) / .22); }
+.reportbox::before, .infotip::before { content: ""; position: absolute; left: var(--tip, 26px); top: -7px; width: 12px; height: 12px; background: var(--panel); transform: rotate(45deg);
   border-left: 1px solid rgb(var(--glow) / .45); border-top: 1px solid rgb(var(--glow) / .45); }
-.reportbox:not([hidden]) { animation: popin .22s cubic-bezier(.2,.9,.3,1.25); }
+.reportbox:not([hidden]), .infotip:not([hidden]) { animation: popin .22s cubic-bezier(.2,.9,.3,1.25); }
 @keyframes popin { from { opacity: 0; transform: translateY(-6px) scale(.95); } }
 .rpt { display: flex; align-items: center; gap: 11px; padding: 7px 10px; border-radius: 10px; color: var(--ink); text-decoration: none;
   transition: background-color .15s, transform .15s; }
@@ -535,9 +546,10 @@ a.btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: no
 #reportgh .rico { background: linear-gradient(135deg, #4a4a52, #1f1f24); }
 .rpt b { font-size: 13.5px; }
 .rpt.off { opacity: .55; pointer-events: none; }
-.infotip { max-width: min(270px, 90vw); }
+.infotip { max-width: min(270px, 90vw); padding: 10px 14px; color: var(--ink); }
+.infotip[data-side="above"] { transform-origin: 30px calc(100% + 8px); } .infotip[data-side="above"]::before { top: auto; bottom: -7px; transform: rotate(225deg); }
+.infotip[data-side="right"] { transform-origin: -8px 50%; } .infotip[data-side="right"]::before { left: -7px; top: var(--tip); transform: rotate(-45deg); }
 .infotip b { font-family: inherit; color: inherit; font-weight: 700; }                        /* what a button does, on hover or focus */
-.infotip:not([hidden]) { animation: fadein .15s ease-out; }
 input[type=text] { font: 14px Consolas, monospace; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; width: 64px; text-transform: uppercase; background: var(--panel); color: var(--ink); }
 /* ---------- information tab ---------- */
 table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font-weight: 600; }
@@ -597,7 +609,10 @@ table.keysinfo td.no { color: var(--bad); font-weight: 700; white-space: nowrap;
 .phase { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; padding: 4px 0 6px; }
 .slot { display: inline-block; padding: 0 7px; border: 1px dashed var(--c); border-radius: 4px; background: var(--panel);
   font: italic 12.5px/18px "Segoe UI", Arial, sans-serif; color: var(--ink); }
-/* ---------- about and FAQ (end of the Information tab): plain text that search engines and AI tools can read ---------- */
+/* ---------- about and FAQ (end of the Information tab): plain text that search engines and AI tools can read. The About button
+   opens it; it is folded away here, not with the hidden attribute, which some of those readers take as "leave this out" ---------- */
+.aboutbox { display: none; margin-top: 14px; }
+.aboutbox.open { display: block; animation: rise .4s cubic-bezier(.2,.8,.2,1); }
 .about p { margin: 6px 0 10px; line-height: 1.6; }
 .feat { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .feat li { position: relative; padding-left: 22px; line-height: 1.5; }
@@ -764,15 +779,16 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
     <h3>Feedback and versions</h3>
     <div class="fbwrap" id="reportwrap">
       <div class="row fbrow">
-        <button class="btn fbbtn" id="reportbtn" type="button" aria-expanded="false" aria-controls="reportbox"><span class="ico flag" aria-hidden="true">⚑</span>Report a problem<span class="caret" aria-hidden="true">▾</span></button>
-        <a class="btn fbbtn" id="prevbtn" href="#" aria-describedby="infotip"><span class="ico arrow" aria-hidden="true">↩</span><span>Visit previous version</span></a>
+        <button class="btn fbbtn" id="reportbtn" type="button" aria-label="Report a problem" aria-expanded="false" aria-controls="reportbox"><span class="ico flag" aria-hidden="true">⚑</span><span>Report<span class="more"> a problem</span></span><span class="caret" aria-hidden="true">▾</span></button>
+        <a class="btn fbbtn" id="prevbtn" href="#" aria-label="Visit previous version" aria-describedby="infotip"><span class="ico arrow" aria-hidden="true">↩</span><span><span class="more">Visit </span><span class="cap">previous</span><span class="more"> version</span></span></a>
+        <h3 class="fbh" id="about"><button class="btn fbbtn" id="aboutbtn" type="button" aria-label="About this simulator" aria-expanded="false" aria-controls="aboutbox" aria-describedby="infotip"><span class="ico info" aria-hidden="true">ℹ&#xFE0E;</span><span>About<span class="more"> this simulator</span></span><span class="caret" aria-hidden="true">▾</span></button></h3>
       </div>
       <div class="reportbox" id="reportbox" hidden>
         <a class="rpt" id="reportmail" href="#" aria-describedby="infotip"><span class="rico" aria-hidden="true">✉</span><b>Gmail</b></a>
         <a class="rpt" id="reportgh" href="#" target="_blank" rel="noopener" aria-describedby="infotip"><span class="rico" aria-hidden="true">◉</span><b>GitHub issue</b></a>
       </div>
     </div>
-    <h3 id="about">About this simulator</h3>
+    <div class="aboutbox" id="aboutbox" role="region" aria-labelledby="aboutbtn">
     <div class="about">
       <p>The 8085 Trainer Kit Simulator is a free online simulator of an 8085 microprocessor trainer kit (model LGS85L). Key in hex codes on its 28-key keypad, run programs at full speed or one step at a time, and read the results on the red seven-segment display and in the registers, flags and memory, the same way you do on the kit in a college lab. It is one HTML file: nothing to install, and it works offline.</p>
       <ul class="feat"><li>A 28-key keypad and a red seven-segment display, like the trainer kit in the lab</li><li>A full 8085 CPU: all 246 instructions, the registers and the flags</li><li>Inside the 8085: live registers, flags and memory, with the last run&#x27;s changes marked</li><li>39 ready lab programs, each with its hex codes, keys to press and a Check my work button</li><li>A searchable table of every 8085 hex code (opcode) that keys a code straight into the kit</li><li>Every kit key works, including MOV, COMP, SI/P, SO/P and the two USER keys</li><li>Keyboard shortcuts for every key, and day and night themes</li><li>One HTML file: no install, works offline and keeps your work after a refresh</li></ul>
@@ -781,13 +797,14 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
     <h3 id="faq">Frequently asked questions</h3>
     <div class="faq">
       <details><summary>What is the 8085 Trainer Kit Simulator?</summary><p>A free online simulator of an 8085 microprocessor trainer kit (model LGS85L). You key in hex codes on its 28-key keypad, run the program and read the result on the red seven-segment display and in the registers, flags and memory, just like on the kit in a college lab.</p></details>
-      <details><summary>Do I need to install anything?</summary><p>No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from the releases page.</p></details>
+      <details><summary>Do I need to install anything?</summary><p>No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from GitHub.</p></details>
       <details><summary>How do I enter and run a program?</summary><p>Press RST, SUB, ENTER, ENTER, type the start address (for example 8000) and press ENTER. Type each hex code and press ENTER after it. To run it, press ESC, EXE, ENTER, ENTER, type the start address and press ENTER.</p></details>
       <details><summary>How do I see the registers and flags?</summary><p>Open the Inside the 8085 tab: it shows every register, the flags and memory, and marks what the last run changed. On the kit, press RST, SUB, ENTER and then any key except ENTER to reach rEG ?, then press ENTER to show the registers one by one.</p></details>
-      <details><summary>Where should I put my program in memory?</summary><p>Start your program at 8000H, as on the lab kit; all the lab programs start there. In this simulator every address from 0000H to FFFFH can be changed.</p></details>
+      <details><summary>Where should I put my program in memory?</summary><p>Start your program at 8000H, as on the lab kit; 37 of the 39 lab programs start there (9A starts at 8008H and 9B at 8009H). In this simulator every address from 0000H to FFFFH can be changed.</p></details>
       <details><summary>Does it include 8085 lab programs?</summary><p>Yes, 39 programs: data transfer, 8-bit and 16-bit addition, complements, comparing numbers, the largest and smallest in an array, block move, parity, code conversions, the sum of an array, sorting and more. Each shows its hex codes, the keys to press and the expected output, can fill memory for you, and Check my work compares what you keyed in.</p></details>
       <details><summary>Do all the kit keys work?</summary><p>Yes, in Version 2 every key works: MOV copies a block of memory, COMP compares two blocks, SO/P saves a program as an Intel HEX file, SI/P loads one, and the two USER keys run your own programs.</p></details>
       <details><summary>Where can I find the 8085 hex codes (opcodes)?</summary><p>The Hex codes tab lists all 246 instructions of the 8085 with their hex code, size in bytes and what they do. Search by name, code or meaning, sort the table, and key a code straight into the kit.</p></details>
+    </div>
     </div>
   </div>
 </section>
@@ -1998,25 +2015,33 @@ function fillReport() {                      // built at the moment of sending, 
          reportMail.target = "_blank"; reportMail.rel = "noopener"; }
 }
 const infoTip = $("infotip");
-function showInfo(el) {                      // a small bubble beside the button: what it does
+function showInfo(el) {                      // a small bubble: below a button in the row, beside a report choice
   if (!el.dataset.info) return;
-  infoTip.innerHTML = el.dataset.info; infoTip.hidden = false;                // our own fixed texts, so a <b> may mark the key part
-  const r = el.getBoundingClientRect(), t = infoTip.getBoundingClientRect();
-  const right = r.right + 10 + t.width <= innerWidth - 8;
-  infoTip.style.left = (right ? r.right + 10 : Math.max(8, Math.min(r.left, innerWidth - t.width - 8))) + "px";
-  infoTip.style.top = (right ? Math.max(8, Math.min(innerHeight - t.height - 8, r.top + (r.height - t.height) / 2))   // always inside the window
-                             : r.bottom + 8 + t.height < innerHeight ? r.bottom + 8 : Math.max(8, r.top - t.height - 8)) + "px";
+  infoTip.innerHTML = el.dataset.info; infoTip.hidden = false; infoTip.style.left = 0;     // our own fixed texts, so a <b> may mark the key part
+  const r = el.getBoundingClientRect(), w = infoTip.offsetWidth, h = infoTip.offsetHeight, within = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+  const side = !el.closest(".fbrow") && r.right + 14 + w <= innerWidth - 8 ? "right" : r.bottom + 16 + h <= innerHeight ? "below" : "above";
+  const left = side === "right" ? r.right + 14 : within(r.left, 8, innerWidth - w - 8);                       // always inside the window
+  const top = side === "right" ? within(r.top + (r.height - h) / 2, 8, innerHeight - h - 8) : side === "below" ? r.bottom + 12 : Math.max(8, r.top - h - 12);
+  infoTip.dataset.side = side; infoTip.style.left = left + "px"; infoTip.style.top = top + "px";
+  infoTip.style.setProperty("--tip", (side === "right" ? within(r.top + r.height / 2 - top - 6, 12, h - 24) : within(r.left + 26 - left, 14, w - 28)) + "px");   // the arrow points at it
 }
 function hideInfo() { infoTip.hidden = true; }
+function steady(el, change) {                // at the end of the page a browser may jump when something opens: put the button straight back
+  const y = el.getBoundingClientRect().top;
+  change();
+  const moved = el.getBoundingClientRect().top - y;
+  if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
+}
 let reportTimer = 0, reportPointer = "mouse";
 function openReport(open) {                  // the two choices drop down under the button
   clearTimeout(reportTimer);
   if (open === !reportBox.hidden) return;
   if (open) fillReport();
-  reportBox.hidden = !open; reportBtn.setAttribute("aria-expanded", open);
+  steady(reportBtn, () => { reportBox.hidden = !open; });
+  reportBtn.setAttribute("aria-expanded", open);
   if (!open) { hideInfo(); return; }
   const r = reportBox.getBoundingClientRect();                     // off the bottom of the window: bring it into view
-  if (r.bottom > innerHeight - 8) scrollBy({ top: r.bottom - innerHeight + 12, behavior: calm.matches ? "auto" : "smooth" });
+  if (r.bottom > innerHeight - 24) scrollBy({ top: r.bottom - innerHeight + 28, behavior: calm.matches ? "auto" : "smooth" });   // 24: it is still growing
 }
 reportBtn.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(reportTimer); reportTimer = setTimeout(() => openReport(true), 120); } });
 reportBtn.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && reportBox.hidden) clearTimeout(reportTimer); });   // just passing by
@@ -2036,8 +2061,26 @@ if (!REPORT_EMAIL) { reportMail.classList.add("off"); reportMail.removeAttribute
 const prevBtn = $("prevbtn");
 prevBtn.href = LIVE_URL + "version1/";                               // Version 1 has its own folder on the site
 prevBtn.dataset.info = "Opens Version 1 of the simulator.";
-for (const el of [reportMail, reportGh, prevBtn]) {
-  el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") showInfo(el); });
+const aboutBtn = $("aboutbtn"), aboutBox = $("aboutbox");                // About: opens and closes the text under the buttons
+function openAbout(open) {
+  aboutBox.classList.toggle("open", open); aboutBtn.setAttribute("aria-expanded", open);
+  aboutBtn.dataset.info = open ? "" : `Shows what the simulator does, the ${PROGRAMS.length} lab programs and answers to common questions.`;
+  hideInfo();
+}
+openAbout(false);
+aboutBtn.addEventListener("click", () => {
+  const open = !aboutBox.classList.contains("open");
+  steady(aboutBtn, () => { openReport(false); openAbout(open); });
+  if (!open) return;
+  const r = aboutBox.getBoundingClientRect(), top = aboutBtn.getBoundingClientRect().top;   // show as much of it as fits, with the button still in view
+  if (r.bottom > innerHeight - 8) scrollBy({ top: Math.min(r.bottom - innerHeight + 12, top - 12), behavior: calm.matches ? "auto" : "smooth" });
+});
+for (const el of [reportMail, reportGh, prevBtn, aboutBtn]) {
+  el.addEventListener("pointerenter", e => {
+    if (e.pointerType !== "mouse") return;
+    if (el.closest(".fbrow")) openReport(false);                      // on to the next button: the report choices make room for its message
+    showInfo(el);
+  });
   el.addEventListener("pointerleave", hideInfo);
   el.addEventListener("focus", () => showInfo(el)); el.addEventListener("blur", hideInfo);
 }
