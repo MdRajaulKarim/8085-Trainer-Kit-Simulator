@@ -489,31 +489,32 @@ td.hex { font-family: var(--code); font-weight: 700; color: var(--accent); }
 .keyin::after, .fbbtn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-110%);
   background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / .5) 50%, transparent 75%); transition: transform .6s ease; }
 .keyin:hover::after, .fbbtn:hover::after, .fbbtn:focus-visible::after, .fbbtn[aria-expanded="true"]::after { transform: translateX(110%); }
-/* ---------- feedback and versions: three lively buttons; Report opens its two choices on hover (or a tap), About its text on a click ---------- */
+/* ---------- feedback and versions: three lively buttons; Report and Versions drop their choices down on hover (or a tap), About its text on a click ---------- */
 .fbwrap { container: fbwrap / inline-size; }
 .fbrow { gap: 10px; flex-wrap: nowrap; }              /* always one line: see the two @container rules below */
 .fbbtn { gap: 8px; height: 36px; padding: 0 15px; text-decoration: none; }
 .fbbtn .ico { display: inline-block; font-size: 15px; line-height: 1; }
-.fbbtn:hover .wave, #reportbtn[aria-expanded="true"] .wave { animation: flagwave .9s ease-in-out infinite; }
-.fbbtn:hover .arrow { animation: nudge .8s ease-in-out infinite; }
+.fbbtn svg.ico { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.fbbtn:hover .wave, .fbbtn[aria-expanded="true"] .wave { animation: flagwave .9s ease-in-out infinite; }
+.fbbtn:hover .arrow, .fbbtn[aria-expanded="true"] .arrow { animation: nudge .8s ease-in-out infinite; }
 .fbbtn:hover .info { animation: infopop .8s ease-in-out infinite; }
 @keyframes infopop { 50% { transform: scale(1.22); } }
 @keyframes flagwave { 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
-@keyframes nudge { 50% { transform: translateX(-3px); } }        /* the arrow points back, to the older version */
+@keyframes nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }        /* back and forth: older and newer versions */
 .fbbtn .caret { font-size: 10px; opacity: .7; transition: transform .25s; }
 .fbbtn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(var(--glow) / .16), 0 6px 18px -8px rgb(var(--glow) / .6); }
 .fbbtn[aria-expanded="true"] .caret { transform: rotate(180deg); }
 .tab.on .fbrow > * { animation: rise .5s var(--ease) .15s backwards; }
 .tab.on .fbrow > :nth-child(2) { animation-delay: .27s; } .tab.on .fbrow > :nth-child(3) { animation-delay: .39s; }
 @container fbwrap (max-width: 560px) { .fbrow { gap: 6px; } .fbbtn { gap: 6px; padding: 0 8px; font-size: 12.5px; } }        /* a laptop's tab panel */
-@container fbwrap (max-width: 483px) {                          /* a phone: Report, Previous, About, sharing the width */
+@container fbwrap (max-width: 483px) {                          /* a phone: Report, Versions, About, sharing the width */
   .fbbtn { padding: 0 11px; font-size: 13px; } .fbbtn .more { display: none; }
   .fbbtn .cap { display: inline-block; } .fbbtn .cap::first-letter { text-transform: uppercase; }
   .fbrow > * { flex: 1 1 auto; } .fbh .fbbtn { width: 100%; } }
 @container fbwrap (max-width: 295px) { .fbbtn { gap: 5px; padding: 0 6px; } }                                                /* the narrowest phones */
 .tab h3.fbh { display: flex; margin: 0; font: inherit; color: inherit; }
-.reportbox { position: relative; width: min(260px, 100%); margin: 12px 0 4px; padding: 6px; }                                         /* opens below the button */
-.reportbox, .infotip { border: 1px solid rgb(var(--glow) / .45); border-radius: 14px; background: var(--field); transform-origin: 30px -8px;     /* the report choices and the messages look alike */
+.reportbox { position: relative; width: min(260px, 100%); margin: 12px 0 4px; padding: 6px; }                                         /* opens below its button */
+.reportbox, .infotip { border: 1px solid rgb(var(--glow) / .45); border-radius: 14px; background: var(--field); transform-origin: calc(var(--tip, 26px) + 6px) -8px;     /* the choices and the messages look alike */
   box-shadow: 0 16px 32px -14px var(--shadow), 0 0 20px rgb(var(--glow) / .22); animation: popin .22s cubic-bezier(.2,.9,.3,1.25); }
 .reportbox::before, .infotip::before { content: ""; position: absolute; left: var(--tip, 26px); top: -7px; width: 12px; height: 12px; background: var(--field); transform: rotate(45deg);
   border-left: 1px solid rgb(var(--glow) / .45); border-top: 1px solid rgb(var(--glow) / .45); }
@@ -528,6 +529,10 @@ td.hex { font-family: var(--code); font-weight: 700; color: var(--accent); }
 #reportmail .rico { background: linear-gradient(135deg, #ea4335, #b3261e); }
 #reportgh .rico { background: linear-gradient(135deg, #4a4a52, #1f1f24); }
 .rpt b { font-size: 13.5px; }
+.vers .rico { background: linear-gradient(135deg, rgb(255 255 255 / .3), transparent) var(--c); font-weight: 700; }     /* a version: its number in its own colour */
+.rpt small { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.rpt .here { margin-left: 7px; padding: 1px 8px; border-radius: 999px; font: 600 11px/1.5 var(--ui); white-space: nowrap; color: var(--accent); background: rgb(var(--glow) / .18); }
+.rpt[aria-current] { background: rgb(var(--glow) / .08); transform: none; } .rpt[aria-current] .rico { transform: none; }     /* the version you are using: marked, not a link */
 .infotip { max-width: min(270px, 90vw); padding: 10px 14px; }                                   /* what a button does, on hover or focus */
 .infotip[data-side="above"] { transform-origin: 30px calc(100% + 8px); } .infotip[data-side="above"]::before { top: auto; bottom: -7px; transform: rotate(225deg); }
 .infotip[data-side="right"] { transform-origin: -8px 50%; } .infotip[data-side="right"]::before { left: -7px; top: var(--tip); transform: rotate(-45deg); }
@@ -812,16 +817,17 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
       <tr><td>USER</td><td>Two keys; each runs your own program from an address it remembers</td><td class="ok">Works</td></tr>
     </table></div>
     <h3>Feedback and versions</h3>
-    <div class="fbwrap" id="reportwrap">
+    <div class="fbwrap" id="fbwrap">
       <div class="row fbrow">
         <button class="btn fbbtn" id="reportbtn" type="button" aria-label="Report a problem" aria-expanded="false" aria-controls="reportbox"><span class="ico wave" aria-hidden="true">⚑</span><span>Report<span class="more"> a problem</span></span><span class="caret" aria-hidden="true">▾</span></button>
-        <a class="btn fbbtn" id="prevbtn" href="#" aria-label="Visit previous version" aria-describedby="infotip"><span class="ico arrow" aria-hidden="true">↩</span><span><span class="more">Visit </span><span class="cap">previous</span><span class="more"> version</span></span></a>
+        <button class="btn fbbtn" id="versbtn" type="button" aria-label="Visit other versions" aria-expanded="false" aria-controls="versbox"><svg class="ico arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.2h11M10.6 2.3l2.9 2.9-2.9 2.9M13.5 10.8h-11M5.4 7.9l-2.9 2.9 2.9 2.9"/></svg><span><span class="more">Visit other </span><span class="cap">versions</span></span><span class="caret" aria-hidden="true">▾</span></button>
         <h3 class="fbh" id="about"><button class="btn fbbtn" id="aboutbtn" type="button" aria-label="About this simulator" aria-expanded="false" aria-controls="aboutbox" aria-describedby="infotip"><span class="ico info" aria-hidden="true">ℹ&#xFE0E;</span><span>About<span class="more"> this simulator</span></span><span class="caret" aria-hidden="true">▾</span></button></h3>
       </div>
       <div class="reportbox" id="reportbox" hidden>
         <a class="rpt" id="reportmail" href="#" rel="noopener" aria-describedby="infotip"><span class="rico" aria-hidden="true">✉</span><b>Gmail</b></a>
         <a class="rpt" id="reportgh" href="#" target="_blank" rel="noopener" aria-describedby="infotip"><span class="rico" aria-hidden="true">◉</span><b>GitHub issue</b></a>
       </div>
+      <div class="reportbox vers" id="versbox" role="group" aria-label="Versions of the simulator" hidden></div>
     </div>
     <div class="aboutbox" id="aboutbox" role="region" aria-labelledby="aboutbtn">
       <p>The 8085 Trainer Kit Simulator is a free online simulator of an 8085 microprocessor trainer kit (model LGS85L). Key in hex codes on its 28-key keypad, or type assembly language and let the assembler find the hex codes. Run programs at full speed or one step at a time, and read the results on the red seven-segment display and in the registers, flags and memory, the same way you do on the kit in a college lab. It is one HTML file: nothing to install, and it works offline.</p>
@@ -2469,18 +2475,22 @@ document.addEventListener("keydown", e => {
   press(k);
 });
 
-/* ---------- feedback and versions: report a problem (Gmail or a GitHub issue) and the previous version ---------- */
+/* ---------- feedback and versions: report a problem (Gmail or a GitHub issue), visit another version, about ---------- */
 const LIVE_URL = "https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/";   // the main link: always the newest version
 const REPO_URL = "https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator";
 const REPORT_EMAIL = "1rajaulkarimlaskar+bug@gmail.com";        // the address for email reports
 const VERSION = document.querySelector(".foot .ver").textContent.replace("Version ", "");
+const VERSIONS = [                          // what Visit other versions lists. A new version: one more line on top, here and in the older pages
+  [3, "", "The latest, with the Assembler", "#0e7490"],                 // number, folder on the site ("" = the main link), what it is, colour
+  [2, "version2/", "Every key of the kit works", "#2e7d32"],
+  [1, "version1/", "The first version", "#4a2c6f"]];
 function reportBody() {                      // what the reporter would otherwise have to describe; nothing personal (a local path is never sent)
   const where = /^https?:$/.test(location.protocol) ? location.host + location.pathname : "a downloaded copy (offline)";
   return ["What went wrong:", "", "", "What I expected:", "", "", "---", `Version: ${VERSION}`, `Page: ${where}`, `Browser: ${navigator.userAgent}`,
     `Screen: ${innerWidth} x ${innerHeight}, ${docEl.dataset.theme} theme, tab: ${tabNow}`,
     `Kit display: ${kit.display.map(c => c.c).join("").trim()}`, `Last keys: ${kit.log.join(" ") || "none"}`].join("\n");
 }
-const reportWrap = $("reportwrap"), reportBox = $("reportbox"), reportBtn = $("reportbtn"), reportGh = $("reportgh"), reportMail = $("reportmail");
+const fbWrap = $("fbwrap"), reportGh = $("reportgh"), reportMail = $("reportmail");
 const onPhone = matchMedia("(pointer: coarse)");    // a phone: its mail app (usually Gmail); a computer: Gmail in the browser
 function fillReport() {                      // built at the moment of sending, so the details are current
   const body = encodeURIComponent(reportBody()), subject = encodeURIComponent(`8085 simulator ${VERSION}: problem report`);
@@ -2513,34 +2523,49 @@ function reveal(box, room, most = Infinity) {          // scroll until the end o
   const below = box.getBoundingClientRect().bottom - innerHeight + room;
   if (below > 0) scrollBy({ top: Math.min(below + 4, most), behavior: calm.matches ? "auto" : "smooth" });
 }
-let reportPointer = "mouse";
-const holdReport = () => clearTimeout(reportWrap._t);
-function openReport(open) {                  // the two choices drop down under the button
-  holdReport();
-  if (open === !reportBox.hidden) return;
-  if (open) fillReport();
-  steady(reportBtn, () => { reportBox.hidden = !open; });
-  reportBtn.setAttribute("aria-expanded", open);
-  if (!open) { hideInfo(); return; }
-  reveal(reportBox, 24);                               // 24: it is still growing
+$("versbox").innerHTML = VERSIONS.map(([n, folder, what, colour]) => {
+  const here = n === parseInt(VERSION);      // this page: marked, not a link
+  return `<a class="rpt" style="--c:${colour}" ${here ? 'aria-current="page"' : `href="${LIVE_URL + folder}"`}><span class="rico" aria-hidden="true">${n}</span>` +
+    `<span><b>Version ${n}</b>${here ? '<span class="here">you are here</span>' : ""}<small>${what}</small></span></a>`;
+}).join("");
+/* Report a problem and Visit other versions: pointing at the button with a mouse, a tap or Enter drops its choices down under it, one box at a time */
+const DROPS = [["reportbtn", "reportbox"], ["versbtn", "versbox"]].map(([btn, box]) => ({ btn: $(btn), box: $(box) }));
+let drop = null, opened = 0, dropPointer = "mouse";      // the open one, and since when
+const justOpened = () => performance.now() - opened < 500;      // just opened: the page may still be scrolling under a mouse that stands still
+const holdDrop = () => clearTimeout(fbWrap._t);
+function placeDrop() {                       // under its button, the arrow pointing at it, never past the edge
+  if (!drop) return;
+  const { btn, box } = drop, edge = fbWrap.getBoundingClientRect(), left = btn.getBoundingClientRect().left - edge.left, x = within(left, 0, edge.width - box.offsetWidth);
+  box.style.marginLeft = x + "px"; box.style.setProperty("--tip", left - x + 26 + "px");
 }
-onMouse(reportBtn, "pointerenter", () => later(reportWrap, 120, () => openReport(true)));
-onMouse(reportBtn, "pointerleave", () => { if (reportBox.hidden) holdReport(); });              // just passing by
-onMouse(reportWrap, "pointerenter", () => { if (!reportBox.hidden) holdReport(); });             // back in time: stay open
-onMouse(reportWrap, "pointerleave", () => later(reportWrap, 300, () => openReport(false)));
-reportBtn.addEventListener("pointerdown", e => { reportPointer = e.pointerType; });
-reportBtn.addEventListener("click", e => openReport(e.detail > 0 && reportPointer === "mouse" ? true : reportBox.hidden));   // a mouse: pointing opened it; a tap or Enter: toggle
-document.addEventListener("pointerdown", e => { if (!reportBox.hidden && !reportWrap.contains(e.target)) openReport(false); });
-reportWrap.addEventListener("keydown", e => { if (e.key === "Escape" && !reportBox.hidden) { e.stopPropagation(); openReport(false); reportBtn.focus(); } });
-for (const a of [reportGh, reportMail]) {
-  for (const ev of ["pointerdown", "focus", "click"]) a.addEventListener(ev, fillReport);
-  a.addEventListener("click", () => setTimeout(() => openReport(false), 150));   // sent: fold the choices away
+function openDrop(next) {                    // opens this one and folds the other away; null: folds the open one away
+  holdDrop();
+  if (next === drop) return;
+  if (next) fillReport();
+  steady((next || drop).btn, () => {
+    for (const d of DROPS) { d.box.hidden = d !== next; d.btn.setAttribute("aria-expanded", d === next); }
+  });
+  drop = next; opened = performance.now(); hideInfo(); placeDrop();
+  if (next) reveal(next.box, 24);                      // 24: it is still growing
 }
+for (const d of DROPS) {
+  onMouse(d.btn, "pointerenter", () => later(fbWrap, 120, () => openDrop(d)));
+  onMouse(d.btn, "pointerleave", () => { if (drop !== d) holdDrop(); });                         // just passing by
+  d.btn.addEventListener("pointerdown", e => { dropPointer = e.pointerType; });
+  d.btn.addEventListener("click", e => openDrop(drop === d && !(e.detail > 0 && dropPointer === "mouse") ? null : d));   // a mouse: pointing opened it; a tap or Enter: toggle
+}
+onMouse(fbWrap, "pointerenter", () => { if (drop) holdDrop(); });                                // back in time: stay open
+onMouse(fbWrap, "pointerleave", () => later(fbWrap, justOpened() ? 1500 : 300, () => openDrop(null)));
+document.addEventListener("pointerdown", e => { if (!fbWrap.contains(e.target)) openDrop(null); });
+fbWrap.addEventListener("keydown", e => { if (e.key === "Escape" && drop) { e.stopPropagation(); const { btn } = drop; openDrop(null); btn.focus(); } });
+fbWrap.addEventListener("click", e => {
+  if (!e.target.closest(".rpt[href]")) return;
+  if (justOpened()) e.preventDefault(); else setTimeout(openDrop, 150, null);      // too early: it was meant for the button; else chosen: fold the choices away
+});
+addEventListener("resize", placeDrop);
+for (const a of [reportGh, reportMail]) for (const ev of ["pointerdown", "focus", "click"]) a.addEventListener(ev, fillReport);
 reportMail.dataset.info = "Opens Gmail to report the problem you faced.";
 reportGh.dataset.info = "Opens a new issue on this simulator's GitHub page to report the problem you faced, with the report already written. <b>It needs a GitHub sign-in.</b>";
-const prevBtn = $("prevbtn");
-prevBtn.href = LIVE_URL + "version2/";                               // Version 2 has its own folder on the site
-prevBtn.dataset.info = "Opens Version 2 of the simulator.";
 const aboutBtn = $("aboutbtn"), aboutBox = $("aboutbox");                // About: opens and closes the text under the buttons
 function openAbout(open) {
   aboutBox.classList.toggle("open", open); aboutBtn.setAttribute("aria-expanded", open);
@@ -2550,18 +2575,18 @@ function openAbout(open) {
 openAbout(false);
 aboutBtn.addEventListener("click", () => {
   const open = !aboutBox.classList.contains("open");
-  steady(aboutBtn, () => { openReport(false); openAbout(open); });
+  steady(aboutBtn, () => { openDrop(null); openAbout(open); });
   if (open) reveal(aboutBox, 8, aboutBtn.getBoundingClientRect().top - 12);   // as much of it as fits, with the button still in view
 });
-for (const el of [reportMail, reportGh, prevBtn, aboutBtn]) {
+for (const el of [reportMail, reportGh, aboutBtn]) {
   onMouse(el, "pointerenter", () => {
-    if (el.closest(".fbrow")) openReport(false);                      // on to the next button: the report choices make room for its message
+    if (el.closest(".fbrow")) openDrop(null);                         // on to About: the open choices make room for its message
     showInfo(el);
   });
   el.addEventListener("pointerleave", hideInfo);
   el.addEventListener("focus", () => showInfo(el)); el.addEventListener("blur", hideInfo);
 }
-addEventListener("scroll", () => {                                     // the page also moves by itself when the report choices close: the message stays with its button
+addEventListener("scroll", () => {                                     // the page also moves by itself when the choices close: the message stays with its button
   if (infoTip.hidden) return;
   const r = infoFor.getBoundingClientRect();
   if (infoFor.matches(":hover, :focus-visible") && r.bottom > 0 && r.top < innerHeight) showInfo(infoFor); else hideInfo();

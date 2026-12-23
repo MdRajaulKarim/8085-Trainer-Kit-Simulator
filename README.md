@@ -118,7 +118,7 @@ There is nothing to install.
 | **2.0** | Every key works: `MOV` copies and `COMP` compares blocks of memory, `SO/P` saves and `SI/P` loads programs as `.hex` files and the two `USER` keys run your own programs. | [Version 2](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/) | [index.html](version2/index.html) |
 | **3.0** | The **Assembler** tab: type assembly language, get the hex codes, load them into the kit and see where the answer is stored. Softer colours by day, shaded table rows, and `ANA` and `ANI` now always set the AC flag. | [Version 3](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/) | [index.html](version3/index.html) |
 
-The main link **[https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/)** opens the latest version (Version 3). Each version also keeps its own link.
+The main link **[https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/)** opens the latest version (Version 3). Each version also keeps its own link. On every page, **⇄ Visit other versions** at the end of the Information tab opens the other versions.
 
 This one guide covers all three versions. Where they differ it says **Version 1**, **Version 2** or **Version 3**.
 
@@ -320,7 +320,8 @@ results with the answer.
 The kit's specifications and what each key does (see [Device information](#device-information) and
 [Keys on the kit](#keys-on-the-kit)). At the end, **⚑ Report a problem** (point at it or tap it) offers **Gmail** or a
 **GitHub issue**, each with the report already written: the version, the browser, what the kit showed and the last keys
-pressed. **↩ Visit previous version** opens Version 2 from Version 3 and Version 1 from Version 2; in Version 1, **↗ Visit latest version** opens Version 3.
+pressed. **⇄ Visit other versions** (point at it or tap it) lists all the versions; pick one to open it. The one
+you are using is marked **you are here**.
 
 ## Lab programs
 
