@@ -21,6 +21,7 @@
 <p align="center">
   <a href="https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/"><img alt="Open Version 1" src="https://img.shields.io/badge/version%201-open%20it-4a2c6f?style=for-the-badge&logo=github"></a>
   <a href="https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/"><img alt="Open Version 2" src="https://img.shields.io/badge/version%202-open%20it-2e7d32?style=for-the-badge&logo=github"></a>
+  <a href="https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/"><img alt="Open Version 3" src="https://img.shields.io/badge/version%203-open%20it-0e7490?style=for-the-badge&logo=github"></a>
 </p>
 
 ---
@@ -37,17 +38,19 @@
   - [B. Memory address check.](#b-memory-address-check)
   - [C. Register check.](#c-register-check)
   - [D. Key in hex codes from the Hex codes tab.](#d-key-in-hex-codes-from-the-hex-codes-tab)
-  - [E. Copy (MOV) or compare (COMP) a block of memory.](#e-copy-mov-or-compare-comp-a-block-of-memory) (Version 2)
-  - [F. Save (SO/P) or load (SI/P) a program as a file.](#f-save-sop-or-load-sip-a-program-as-a-file) (Version 2)
-  - [G. Run your own program with a USER key.](#g-run-your-own-program-with-a-user-key) (Version 2)
+  - [E. Copy (MOV) or compare (COMP) a block of memory.](#e-copy-mov-or-compare-comp-a-block-of-memory) (Version 2 and 3)
+  - [F. Save (SO/P) or load (SI/P) a program as a file.](#f-save-sop-or-load-sip-a-program-as-a-file) (Version 2 and 3)
+  - [G. Run your own program with a USER key.](#g-run-your-own-program-with-a-user-key) (Version 2 and 3)
+  - [H. Write a program in the Assembler.](#h-write-a-program-in-the-assembler) (Version 3)
   - [Flow summary.](#flow-summary)
   - [Worked example: store 97H in register C.](#worked-example-store-97h-in-register-c)
   - [What the display shows.](#what-the-display-shows)
 - [Keyboard shortcuts](#keyboard-shortcuts)
-- [The five tabs](#the-five-tabs) :-
+- [The six tabs](#the-six-tabs) :-
   - [How to use](#how-to-use)
   - [Inside the 8085](#inside-the-8085)
   - [Hex codes](#hex-codes)
+  - [Assembler](#assembler)
   - [Lab programs](#lab-programs)
   - [Information](#information)
 - [Lab programs](#lab-programs-1)
@@ -81,11 +84,12 @@ Everything runs in your browser from one HTML file. Nothing is downloaded and no
 |---|---|
 | 🧰 **Realistic kit** | Wooden case, circuit board, 8-digit seven-segment display and the 28-key layout of the lab kit, with key press and display effects. |
 | ⌨️ **Monitor like the lab kit** | `SUB` to examine and change memory or registers, `EXE` to run at full speed or one step at a time, `RST`, `ESC`, `PREV`, `ENTER`. |
-| 🧩 **Every key works** (Version 2) | `MOV` copies a block of memory, `COMP` compares two blocks, `SO/P` saves a program as a `.hex` file and `SI/P` loads one and the two `USER` keys run your own programs. |
+| 🧩 **Every key works** (Version 2 and 3) | `MOV` copies a block of memory, `COMP` compares two blocks, `SO/P` saves a program as a `.hex` file and `SI/P` loads one and the two `USER` keys run your own programs. |
 | 🧠 **Full 8085 CPU** | All 246 instructions with exact flags (S, Z, AC, P, CY), including `DAA`, the stack, calls and returns. |
 | 🔍 **Inside the 8085** | Live registers, flags, flag byte, `M` and the register pairs, plus a memory table of 8 rows × 16 bytes you can move through from 0000H to FFFFH. |
 | 🟥 **What changed** | Yellow marks the PC, red marks every register, flag and byte the last run changed, changed values glow for a moment. |
 | 🔢 **Hex codes** | All 246 instructions with their hex code and length; search with suggestions, a short explanation of each, sorting and **⤵ Hex Code into the kit** to type a code straight into the kit. |
+| ✍️ **Assembler** (Version 3) | Type assembly language like `MVI A,42H` and see the address and hex code of every line. A mistake shows its line and how to fix it, **⤵ Load into the kit** puts the program in memory and **Output** shows where the answer is stored and its value after the run. |
 | 📚 **39 lab programs** | Hex codes, the exact keys to press, expected output, **Check my work** and **Fill memory for me**. |
 | 💾 **Keeps your work** | After a refresh you are back on the same tab, lab program and memory view, with your memory and registers. |
 | 🌗 **Day and night** | An animated sun and moon switch in the header; the page remembers your choice. |
@@ -110,13 +114,13 @@ There is nothing to install.
 
 | Version | What's new | Open online | Download |
 |---|---|---|---|
-| **1.0** | The kit and its monitor, 39 lab programs with **Check my work**, the Hex codes tab, Inside the 8085, day and night themes, keyboard shortcuts. | [Version 1](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/) | [v1.0](https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator/releases/tag/v1.0) |
-| **2.0** | Every key works: `MOV` copies and `COMP` compares blocks of memory, `SO/P` saves and `SI/P` loads programs as `.hex` files and the two `USER` keys run your own programs. | [Version 2](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/) | [v2.0](https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator/releases/tag/v2.0) |
+| **1.0** | The kit and its monitor, 39 lab programs with **Check my work**, the Hex codes tab, Inside the 8085, day and night themes, keyboard shortcuts. | [Version 1](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/) | [index.html](version1/index.html) |
+| **2.0** | Every key works: `MOV` copies and `COMP` compares blocks of memory, `SO/P` saves and `SI/P` loads programs as `.hex` files and the two `USER` keys run your own programs. | [Version 2](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/) | [index.html](version2/index.html) |
+| **3.0** | The **Assembler** tab: type assembly language, get the hex codes, load them into the kit and see where the answer is stored. Softer colours by day, shaded table rows, and `ANA` and `ANI` now always set the AC flag. | [Version 3](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/) | [index.html](version3/index.html) |
 
-The main link **[https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/)** opens the latest version (Version 2). Each version also keeps its own link and a
-download on the [Releases](https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator/releases) page.
+The main link **[https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/)** opens the latest version (Version 3). Each version also keeps its own link.
 
-This one guide covers both versions. Where they differ it says **Version 1** or **Version 2**.
+This one guide covers all three versions. Where they differ it says **Version 1**, **Version 2** or **Version 3**.
 
 ## Found a problem?
 
@@ -159,7 +163,7 @@ what you type in *italics*.
 
 ### E. Copy (MOV) or compare (COMP) a block of memory
 
-**Version 2 only.**
+**Version 2 and 3.**
 
 1. <kbd>RST</kbd> → <kbd>MOV</kbd> → `StArt ?` → *start address* → <kbd>Enter</kbd>
 2. `End  ?` → *end address* → <kbd>Enter</kbd>
@@ -168,7 +172,7 @@ what you type in *italics*.
 
 ### F. Save (SO/P) or load (SI/P) a program as a file
 
-**Version 2 only.**
+**Version 2 and 3.**
 
 1. <kbd>RST</kbd> → <kbd>SO/P</kbd> → `StArt ?` → *start address* → <kbd>Enter</kbd> → `End  ?` → *end address* → <kbd>Enter</kbd>
 2. `donE`: the bytes are saved as a .hex file (Intel HEX) in your downloads
@@ -176,11 +180,20 @@ what you type in *italics*.
 
 ### G. Run your own program with a USER key
 
-**Version 2 only.**
+**Version 2 and 3.**
 
 1. <kbd>RST</kbd> → <kbd>USER</kbd> → `U1  Addr` → *address of your program* → <kbd>Enter</kbd>: it runs and the key remembers the address
 2. Next time: <kbd>USER</kbd> → `U1  9000` → <kbd>Enter</kbd> runs it again; type a new address to change it
 3. The second <kbd>USER</kbd> key works the same way with its own address (`U2`)
+
+### H. Write a program in the Assembler
+
+**Version 3 only.**
+
+1. Open the **Assembler** tab and type one instruction on each line, like *MVI A,42H* (hex numbers end with **H**)
+2. **Programming details** shows the addresses and hex codes as you type; a mistake shows its line and how to fix it
+3. **⤵ Load into the kit** → `Command` → <kbd>EXE</kbd> → <kbd>Enter</kbd> → <kbd>Enter</kbd> → *start address* → <kbd>Enter</kbd>
+4. **Output** shows where the answer is stored and its value after the run
 
 ### Flow summary
 
@@ -214,24 +227,24 @@ what you type in *italics*.
 
 | Display | Meaning | What to press next | Version |
 |---|---|---|---|
-| `CoMMAnd:` | Ready for a command | <kbd>SUB</kbd> or <kbd>EXE</kbd> | Both |
-| `SubSt ?` | Substitute (examine or change) | <kbd>ENTER</kbd> | Both |
-| `MEMory?` | Work with memory | <kbd>ENTER</kbd> or any other key for registers (`rEG ?`) | Both |
-| `rEG ?` | Work with registers | <kbd>ENTER</kbd> or any other key back to `MEMory?` | Both |
-| `Addr` | Type an address | hex digits, then <kbd>ENTER</kbd> | Both |
-| `8000  3E` | An address and the byte stored there | type a new byte and <kbd>ENTER</kbd> to store it or just <kbd>ENTER</kbd> / <kbd>PREV</kbd> to move on or back (only <kbd>ENTER</kbd> stores) | Both |
-| `A:    42` | A register and its value (A, b, C, d, E, H, L, PSU, SP, PC) | type a new value and <kbd>ENTER</kbd> to store it or just <kbd>ENTER</kbd> / <kbd>PREV</kbd> to move on or back (only <kbd>ENTER</kbd> stores) | Both |
-| `Go ?` | Run a program | <kbd>ENTER</kbd> | Both |
-| `FuLL ?` / `SinGLE?` | Full speed or one step at a time (any digit switches) | <kbd>ENTER</kbd> | Both |
-| `StArt ?` · `End  ?` · `dESt ?` · `2nd  ?` | `MOV`, `COMP` or `SO/P` asks for an address (while you type: `St  8000`) | hex digits, then <kbd>ENTER</kbd> | 2 |
-| `donE` | `MOV` copied the block, `SO/P` saved the file or `SI/P` loaded it | carry on | 2 |
-| `SAME` | `COMP` found the two blocks equal | carry on | 2 |
-| `8005  3E` after `COMP` | A difference: the byte in the first block; the second block's byte has an extra dot; `End` after the last | <kbd>ENTER</kbd> next, <kbd>PREV</kbd> back | 2 |
-| `LoAd` | `SI/P`: choose a `.hex` file to load | pick the file | 2 |
-| `U1  Addr` / `U1  9000` | A `USER` key and the address it runs | type an address, then <kbd>ENTER</kbd> | 2 |
-| `Err` | An end address before the start or a file that is not Intel HEX | carry on or <kbd>ESC</kbd> | 2 |
+| `CoMMAnd:` | Ready for a command | <kbd>SUB</kbd> or <kbd>EXE</kbd> | All |
+| `SubSt ?` | Substitute (examine or change) | <kbd>ENTER</kbd> | All |
+| `MEMory?` | Work with memory | <kbd>ENTER</kbd> or any other key for registers (`rEG ?`) | All |
+| `rEG ?` | Work with registers | <kbd>ENTER</kbd> or any other key back to `MEMory?` | All |
+| `Addr` | Type an address | hex digits, then <kbd>ENTER</kbd> | All |
+| `8000  3E` | An address and the byte stored there | type a new byte and <kbd>ENTER</kbd> to store it or just <kbd>ENTER</kbd> / <kbd>PREV</kbd> to move on or back (only <kbd>ENTER</kbd> stores) | All |
+| `A:    42` | A register and its value (A, b, C, d, E, H, L, PSU, SP, PC) | type a new value and <kbd>ENTER</kbd> to store it or just <kbd>ENTER</kbd> / <kbd>PREV</kbd> to move on or back (only <kbd>ENTER</kbd> stores) | All |
+| `Go ?` | Run a program | <kbd>ENTER</kbd> | All |
+| `FuLL ?` / `SinGLE?` | Full speed or one step at a time (any digit switches) | <kbd>ENTER</kbd> | All |
+| `StArt ?` · `End  ?` · `dESt ?` · `2nd  ?` | `MOV`, `COMP` or `SO/P` asks for an address (while you type: `St  8000`) | hex digits, then <kbd>ENTER</kbd> | 2, 3 |
+| `donE` | `MOV` copied the block, `SO/P` saved the file or `SI/P` loaded it | carry on | 2, 3 |
+| `SAME` | `COMP` found the two blocks equal | carry on | 2, 3 |
+| `8005  3E` after `COMP` | A difference: the byte in the first block; the second block's byte has an extra dot; `End` after the last | <kbd>ENTER</kbd> next, <kbd>PREV</kbd> back | 2, 3 |
+| `LoAd` | `SI/P`: choose a `.hex` file to load | pick the file | 2, 3 |
+| `U1  Addr` / `U1  9000` | A `USER` key and the address it runs | type an address, then <kbd>ENTER</kbd> | 2, 3 |
+| `Err` | An end address before the start or a file that is not Intel HEX | carry on or <kbd>ESC</kbd> | 2, 3 |
 | `Err` | A key that is not simulated yet | carry on or <kbd>ESC</kbd> | 1 |
-| `Err 08` | The program reached an unknown opcode (here 08H) | fix the program | Both |
+| `Err 08` | The program reached an unknown opcode (here 08H) | fix the program | All |
 
 ## Keyboard shortcuts
 
@@ -250,10 +263,10 @@ what you type in *italics*.
 - A key held down presses once, like the real kit.
 - <kbd>Tab</kbd> reaches every kit key and button; <kbd>Enter</kbd> or <kbd>Space</kbd> presses the one that has focus.
 
-## The five tabs
+## The six tabs
 
 ### How to use
-The operations as step cards (A, B, C and D for keying in codes from the Hex codes tab; Version 2 adds E, F and G for its new keys), the flow summary (its keys light up one after another as it scrolls into view or
+The operations as step cards (A, B, C and D for keying in codes from the Hex codes tab; Version 2 adds E, F and G for its new keys, Version 3 adds H for the Assembler), the flow summary (its keys light up one after another as it scrolls into view or
 when you point at it) and the keyboard shortcuts.
 
 ### Inside the 8085
@@ -283,6 +296,21 @@ All 246 instructions of the 8085 with their hex code and length in bytes (the li
 - **⤵ Hex Code into the kit** (on a phone **⤵ Hex in**): while the kit shows a memory address (SUB → ENTER → ENTER → address → ENTER), this button types that hex
   code on the kit's keys and stores it, then moves to the next address, ready for the data bytes.
 
+### Assembler
+**Version 3 only.** Type a program in assembly language and get its hex codes, without looking each one up in the hex code sheet.
+
+- **Program:** one instruction on each line. Small letters become capitals by themselves; your notes after `;` stay as you
+  type them. The button at the right of the box copies the program.
+- **Numbers:** hex numbers end with `H` (`42H`, `FFH`, `8050H`). Without it a number is decimal.
+- **Hex codes** work too: `CFH` for `RST 1`, `3E 42` for `MVI A,42H`, one byte or many on a line.
+- **Labels and directives:** `LOOP: DCR C`, then `JNZ LOOP`; `ORG`, `DB`, `DW`, `DS`, `EQU` and `END` also work.
+- **Programming details:** the address, hex code and instruction of every line as you type. A mistake shows its line and
+  how to fix it.
+- **⤵ Load into the kit:** presses RST and puts every byte into the kit's memory. It does not run the program; run it as in
+  **H** (step 3).
+- **Output:** where the program stores its answer and, after the run, the value there.
+- **Examples:** open any of the 39 lab programs as assembly text from the list at the top.
+
 ### Lab programs
 Pick one of the 39 lab programs to see the question, the program with its hex codes, the data to enter, the expected output
 and every key to press. **Fill memory for me** loads the program and data for you; **Check my work** compares your bytes and
@@ -292,7 +320,7 @@ results with the answer.
 The kit's specifications and what each key does (see [Device information](#device-information) and
 [Keys on the kit](#keys-on-the-kit)). At the end, **⚑ Report a problem** (point at it or tap it) offers **Gmail** or a
 **GitHub issue**, each with the report already written: the version, the browser, what the kit showed and the last keys
-pressed. In Version 2, **↩ Visit previous version** opens Version 1; in Version 1, **↗ Visit latest version** opens Version 2.
+pressed. **↩ Visit previous version** opens Version 2 from Version 3 and Version 1 from Version 2; in Version 1, **↗ Visit latest version** opens Version 3.
 
 ## Lab programs
 
@@ -622,6 +650,7 @@ Every program ends with `HLT` (76). **Check my work** also accepts `CF` (RST 1) 
 The page saves, in your browser on this device only:
 
 - the tab you are on, the lab program you picked and where the memory table is,
+- the program you typed in the **Assembler** and its start address (Version 3),
 - the memory (0000H–FFFFH) and the registers and flags,
 - whether the last program has run, so **Check my work** still works after a refresh,
 - your day or night choice.
@@ -631,7 +660,7 @@ Nothing leaves your device. If a browser or an embedded viewer does not allow st
 
 ## Keys on the kit
 
-| Key | What it does | Version 1 | Version 2 |
+| Key | What it does | Version 1 | Version 2 and 3 |
 |---|---|---|---|
 | 0–9, A–F | Hex digits for addresses and data | ✅ Works | ✅ Works |
 | RST | Resets the kit; the display shows Command: | ✅ Works | ✅ Works |
@@ -642,9 +671,9 @@ Nothing leaves your device. If a browser or an embedded viewer does not allow st
 | PREV | Goes back one address or register | ✅ Works | ✅ Works |
 | MOV | Copies a block of memory: start, end, destination | ⏳ `Err` | ✅ Works |
 | COMP | Compares two blocks of memory: start, end, second block | ⏳ `Err` | ✅ Works |
-| SI/P | Serial input: loads a program from a PC. In Version 2 it opens a .hex file (Intel HEX) | ⏳ `Err` | ✅ Works |
-| SO/P | Serial output: sends data to a PC. In Version 2 it saves a block of memory as a .hex file (Intel HEX) | ⏳ `Err` | ✅ Works |
-| USER | Two user-defined function keys. In Version 2 each runs your own program from an address it remembers | ⏳ `Err` | ✅ Works |
+| SI/P | Serial input: loads a program from a PC. In Version 2 and 3 it opens a .hex file (Intel HEX) | ⏳ `Err` | ✅ Works |
+| SO/P | Serial output: sends data to a PC. In Version 2 and 3 it saves a block of memory as a .hex file (Intel HEX) | ⏳ `Err` | ✅ Works |
+| USER | Two user-defined function keys. In Version 2 and 3 each runs your own program from an address it remembers | ⏳ `Err` | ✅ Works |
 
 In Version 1 the last five keys show `Err` & all the remaining keys were updated in Version 2.
 
@@ -674,9 +703,11 @@ In Version 1 the last five keys show `Err` & all the remaining keys were updated
   Until you choose, the page follows your device's light or dark setting.
 - **Both themes** use the same soft glow colour: violet by day, lavender by night. The kit itself keeps the wood, board
   and red LED colours of the real device in both.
+- **Version 3** uses soft greys by day, a darker heading row on every table and its own shade for every second row.
 - **Tabs:** the whole outer border of the tab panel glows softly and pulses each time you switch tabs; the border of the
   active tab glows too and the underline slides across to it.
 - **Buttons and fields** glow on hover and when you reach them with <kbd>Tab</kbd>.
+- **How to use:** the step you point at (or tap) lights up in its card's colour and its keys light up in order.
 - **Memory table:** light runs to the byte you point at, from its row address and from its column digit and fades back
   when you move away.
 - **Kit:** keys ripple where you press them, the display glows briefly when it changes and changed values glow in the
@@ -713,7 +744,7 @@ local storage) and that no script error occurred. The self-tests ran on Windows.
 
 The simulator is published with GitHub Pages. The main link, **[https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/)**, opens the latest version and
 each version has its own folder: 
-Version 1 at [https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/) and Version 2 at [https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/). A change to a version's `index.html` on the `main` branch updates its page within a minute or two.
+Version 1 at [https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/), Version 2 at [https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/) and Version 3 at [https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/). A change to a version's `index.html` on the `main` branch updates its page within a minute or two.
 
 To publish your own copy: fork this repository, open **Settings → Pages**, choose **Deploy from a branch**, pick `main` and
 the `/ (root)` folder, then **Save**.
@@ -722,7 +753,8 @@ the `/ (root)` folder, then **Save**.
 
 | File | What it is |
 |---|---|
-| `index.html` | The latest simulator, which the main link opens: Version 2 with a short About text, the program list and a FAQ added to its Information tab. |
+| `index.html` | The latest simulator, which the main link opens: Version 3, with a short About text, the program list and a FAQ in its Information tab. |
+| `version3/index.html` | Version 3: the same page at its own link. |
 | `version2/index.html` | Version 2: one self-contained file (HTML, CSS and JavaScript). |
 | `version1/index.html` | Version 1: one self-contained file (HTML, CSS and JavaScript). |
 | `README.md` | This guide for the whole site. |
@@ -732,12 +764,14 @@ the `/ (root)` folder, then **Save**.
 
 - **Lab programs:** all 39 programs were checked against a separate 8085 simulator written in Python, then typed into this
   simulator key by key (3,069 key presses in all) and checked with **Check my work** and with the kit's own register view.
-- **CPU:** 3,000 random instruction sequences gave identical registers, flags and memory in both simulators and 32
+- **CPU:** 3,000 random instruction sequences gave identical registers, flags and memory in both simulators and 34
   single-instruction tests cover flags, `DAA`, the stack, calls, jumps, rotates, `XCHG`, `XTHL`, `SPHL` and `PCHL`.
 - **Hex codes:** all 246 instructions agree with a separate 8085 assembler (hex code and length) and the CPU
   confirms the length of every instruction that does not jump.
 - **Version 2 keys:** `MOV` (including overlapping blocks, both ways), `COMP` (equal blocks and stepping through each
   difference), `SO/P` and `SI/P` (Intel HEX files written and read back, damaged files refused) and both `USER` keys.
+- **Version 3 Assembler:** all 246 instructions give the right hex codes, typed as assembly language or as hex codes; all 39 lab
+  programs give the hex codes of the Lab programs tab and the right **Output**; 400 random programs with labels were also correct.
 - **Keypad monitor:** edge cases such as `PREV` wrapping, writes below 8000H, register editing, single step, endless loops,
   `ESC` from every state and register saving after `HLT` and `RST n`, plus 50,000 random key presses without an error.
 - **Page:** every key, keyboard shortcut, tab and button; the Hex codes search, suggestions, sorting and ⤵; the memory table and its ◀ ▶ buttons; refresh keeping your work;
@@ -749,8 +783,9 @@ the `/ (root)` folder, then **Save**.
 
 - **Version 1 ✅ done:** the kit and its monitor, 39 lab programs with **Check my work**, the Hex codes tab, Inside the 8085, day and night themes, and keyboard shortcuts.
 - **Version 2 ✅ done:** `MOV`, `COMP`, `SI/P`, `SO/P` and the two `USER` keys now work.
+- **Version 3 ✅ done:** the **Assembler** tab, with hex codes as you type, **⤵ Load into the kit** and the **Output** table.
 - **Next:** ideas are welcome. Use **⚑ Report a problem** at the end of the Information tab.
 
 ---
 <br>
-<p align="center">© 2026 All copyright belongs to IndiProtoHub LLP<br>Version 1.0 · Version 2.0</p>
+<p align="center">© 2026 All copyright belongs to IndiProtoHub LLP<br>Version 1.0 · Version 2.0 · Version 3.0</p>
