@@ -4,18 +4,17 @@
 
 ## Simulator
 - [The simulator, Version 2.0 (latest)](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/): every kit key works, including MOV, COMP, SI/P, SO/P and the two USER keys; 39 lab programs with Check my work; a searchable table of all 246 8085 instructions
-- [Version 2](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/) and [Version 1](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/): each version also keeps its own address
+- [Version 1](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/) and [Version 2](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/): each version also keeps its own address.
 
 ## Guides
-- [Version 2 guide](https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator/blob/main/version2/README.md): how to use the kit, keyboard shortcuts, every lab program and the full hex code table
-- [Version 1 guide](https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator/blob/main/version1/README.md)
+- [Guide for both versions](https://github.com/MdRajaulKarim/8085-Trainer-Kit-Simulator/blob/main/README.md): how to use the kit, keyboard shortcuts, every lab program and the full hex code table.
 
 ## Questions and answers
 - What is the 8085 Trainer Kit Simulator? A free online simulator of an 8085 microprocessor trainer kit (model LGS85L). You key in hex codes on its 28-key keypad, run the program and read the result on the red seven-segment display and in the registers, flags and memory, just like on the kit in a college lab.
-- Do I need to install anything? No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from the releases page.
+- Do I need to install anything? No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from GitHub.
 - How do I enter and run a program? Press RST, SUB, ENTER, ENTER, type the start address (for example 8000) and press ENTER. Type each hex code and press ENTER after it. To run it, press ESC, EXE, ENTER, ENTER, type the start address and press ENTER.
 - How do I see the registers and flags? Open the Inside the 8085 tab: it shows every register, the flags and memory, and marks what the last run changed. On the kit, press RST, SUB, ENTER and then any key except ENTER to reach rEG ?, then press ENTER to show the registers one by one.
-- Where should I put my program in memory? Start your program at 8000H, as on the lab kit; all the lab programs start there. In this simulator every address from 0000H to FFFFH can be changed.
+- Where should I put my program in memory? Start your program at 8000H, as on the lab kit; 37 of the 39 lab programs start there (9A starts at 8008H and 9B at 8009H). In this simulator every address from 0000H to FFFFH can be changed.
 - Does it include 8085 lab programs? Yes, 39 programs: data transfer, 8-bit and 16-bit addition, complements, comparing numbers, the largest and smallest in an array, block move, parity, code conversions, the sum of an array, sorting and more. Each shows its hex codes, the keys to press and the expected output, can fill memory for you, and Check my work compares what you keyed in.
 - Do all the kit keys work? Yes, in Version 2 every key works: MOV copies a block of memory, COMP compares two blocks, SO/P saves a program as an Intel HEX file, SI/P loads one, and the two USER keys run your own programs.
 - Where can I find the 8085 hex codes (opcodes)? The Hex codes tab lists all 246 instructions of the 8085 with their hex code, size in bytes and what they do. Search by name, code or meaning, sort the table, and key a code straight into the kit.
