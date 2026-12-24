@@ -88,14 +88,14 @@ Everything runs in your browser from one HTML file. Nothing is downloaded and no
 | 🧠 **Full 8085 CPU** | All 246 instructions with exact flags (S, Z, AC, P, CY), including `DAA`, the stack, calls and returns. |
 | 🔍 **Inside the 8085** | Live registers, flags, flag byte, `M` and the register pairs, plus a memory table of 8 rows × 16 bytes you can move through from 0000H to FFFFH. |
 | 🟥 **What changed** | Yellow marks the PC, red marks every register, flag and byte the last run changed, changed values glow for a moment. |
-| 🔢 **Hex codes** | All 246 instructions with their hex code and length; search with suggestions, a short explanation of each, sorting and **⤵ Hex Code into the kit** to type a code straight into the kit. |
+| 🔢 **Hex codes** | All 246 instructions with their hex code and length, search with suggestions, a short explanation of each, sorting and **⤵ Hex Code into the kit** to type a code straight into the kit. |
 | ✍️ **Assembler** (Version 3) | Type assembly language like `MVI A,42H` and see the address and hex code of every line. A mistake shows its line and how to fix it, **⤵ Load into the kit** puts the program in memory and **Output** shows where the answer is stored and its value after the run. |
 | 📚 **39 lab programs** | Hex codes, the exact keys to press, expected output, **Check my work** and **Fill memory for me**. |
 | 💾 **Keeps your work** | After a refresh you are back on the same tab, lab program and memory view, with your memory and registers. |
-| 🌗 **Day and night** | An animated sun and moon switch in the header; the page remembers your choice. |
+| 🌗 **Day and night** | An animated sun and moon switch in the header. The page remembers your choice. |
 | ✨ **Friendly effects** | The tab panel's border glows and pulses on every tab switch, the active tab's underline slides across, buttons glow on hover and focus and light runs to the byte you point at in the memory table. |
-| 📱 **Any screen** | Phone, tablet and desktop, touch and mouse, full keyboard control; on a large screen the kit stays in view while you scroll. |
-| ⚡ **Fast** | About 1 ms per key press; programs run up to 60,000 instructions per frame. |
+| 📱 **Any screen** | Phone, tablet and desktop, touch and mouse, full keyboard control on a large screen the kit stays in view while you scroll. |
+| ⚡ **Fast** | About 1 ms per key press, programs run up to 60,000 instructions per frame. |
 
 ## Quick start
 
@@ -105,7 +105,7 @@ Everything runs in your browser from one HTML file. Nothing is downloaded and no
 
 There is nothing to install.
 
-> [!TIP]
+> TIP :--<br>
 > On a computer you can type instead of clicking: hex digits go straight to the kit, <kbd>Enter</kbd> is the kit's ENTER
 > and <kbd>Esc</kbd> is ESC. While the kit shows an address or a register, <kbd>→</kbd> and <kbd>←</kbd> step forward and back
 > like ENTER and PREV. See [Keyboard shortcuts](#keyboard-shortcuts).
@@ -116,7 +116,7 @@ There is nothing to install.
 |---|---|---|---|
 | **1.0** | The kit and its monitor, 39 lab programs with **Check my work**, the Hex codes tab, Inside the 8085, day and night themes, keyboard shortcuts. | [Version 1](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version1/) | [index.html](version1/index.html) |
 | **2.0** | Every key works: `MOV` copies and `COMP` compares blocks of memory, `SO/P` saves and `SI/P` loads programs as `.hex` files and the two `USER` keys run your own programs. | [Version 2](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version2/) | [index.html](version2/index.html) |
-| **3.0** | The **Assembler** tab: type assembly language, get the hex codes, load them into the kit and see where the answer is stored. Softer colours by day, shaded table rows, and `ANA` and `ANI` now always set the AC flag. | [Version 3](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/) | [index.html](version3/index.html) |
+| **3.0** | The **Assembler** tab: type assembly language, get the hex codes, load them into the kit and see where the answer is stored. Softer colours by day, shaded table rows and `ANA` and `ANI` now always set the AC flag. | [Version 3](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/version3/) | [index.html](version3/index.html) |
 
 The main link **[https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/](https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/)** opens the latest version (Version 3). Each version also keeps its own link. On every page, **⇄ Visit other versions** at the end of the Information tab opens the other versions.
 
@@ -156,7 +156,7 @@ what you type in *italics*.
 
 1. On the kit: <kbd>RST</kbd> → <kbd>SUB</kbd> → <kbd>Enter</kbd> → `Memory?` → <kbd>Enter</kbd> → `Addr` → *start address* → <kbd>Enter</kbd>
 2. Open the **Hex codes** tab and search by name, hex code or what it does: *MVI A*, *3E* or *jump if zero* → pick a suggestion
-3. Point at (or tap) an instruction to see what it does; **▲▼** beside **Hex** or **Instruction** sorts the table
+3. Point at (or tap) an instruction to see what it does. **▲▼** beside **Hex** or **Instruction** sorts the table
 4. **⤵ Hex Code into the kit** (on a phone **⤵ Hex in**) → the hex code is stored and the kit moves to the next address
 5. A 2- or 3-byte instruction: key in its data on the kit → *data* → <kbd>Enter</kbd> (two bytes: low byte first)
 6. Repeat 2–5 for every instruction, then run the program as in **A** (steps 5–6)
@@ -182,18 +182,18 @@ what you type in *italics*.
 
 **Version 2 and 3.**
 
-1. <kbd>RST</kbd> → <kbd>USER</kbd> → `U1  Addr` → *address of your program* → <kbd>Enter</kbd>: it runs and the key remembers the address
-2. Next time: <kbd>USER</kbd> → `U1  9000` → <kbd>Enter</kbd> runs it again; type a new address to change it
-3. The second <kbd>USER</kbd> key works the same way with its own address (`U2`)
+1. <kbd>RST</kbd> → <kbd>USER</kbd> → `U1  Addr` → *address of your program* → <kbd>Enter</kbd>: it runs and the key remembers the address.
+2. Next time: <kbd>USER</kbd> → `U1  9000` → <kbd>Enter</kbd> runs it again. Type a new address to change it.
+3. The second <kbd>USER</kbd> key works the same way with its own address (`U2`).
 
 ### H. Write a program in the Assembler
 
 **Version 3 only.**
 
-1. Open the **Assembler** tab and type one instruction on each line, like *MVI A,42H* (hex numbers end with **H**)
-2. **Programming details** shows the addresses and hex codes as you type; a mistake shows its line and how to fix it
+1. Open the **Assembler** tab and type one instruction on each line, like *MVI A,42H* (hex numbers end with **H**).
+2. **Programming details** shows the addresses and hex codes as you type. A mistake shows its line and how to fix it.
 3. **⤵ Load into the kit** → `Command` → <kbd>EXE</kbd> → <kbd>Enter</kbd> → <kbd>Enter</kbd> → *start address* → <kbd>Enter</kbd>
-4. **Output** shows where the answer is stored and its value after the run
+4. **Output** shows where the answer is stored and its value after the run.
 
 ### Flow summary
 
@@ -219,7 +219,7 @@ what you type in *italics*.
 3. Read register C:
    <kbd>RST</kbd> <kbd>SUB</kbd> <kbd>ENTER</kbd> <kbd>Any key</kbd> <kbd>ENTER</kbd> → `A:    00`, <kbd>ENTER</kbd> → `b:    00`, <kbd>ENTER</kbd> → `C:    97`
 
-> [!NOTE]
+>  NOTE :--<br>
 > In the simulator the registers can be read after any ending: `HLT` (76), `RST 1` (CF) or any other `RST`.
 > If your lab kit does not show the registers after `HLT`, end the program with **CF** (RST 1) in place of **76**.
 
@@ -755,9 +755,9 @@ the `/ (root)` folder, then **Save**.
 | File | What it is |
 |---|---|
 | `index.html` | The latest simulator, which the main link opens: Version 3, with a short About text, the program list and a FAQ in its Information tab. |
-| `version3/index.html` | Version 3: the same page at its own link. |
-| `version2/index.html` | Version 2: one self-contained file (HTML, CSS and JavaScript). |
 | `version1/index.html` | Version 1: one self-contained file (HTML, CSS and JavaScript). |
+| `version2/index.html` | Version 2: one self-contained file (HTML, CSS and JavaScript). |
+| `version3/index.html` | Version 3: the same page at its own link. |
 | `README.md` | This guide for the whole site. |
 | `sitemap.xml`, `llms.txt`, `og-image.png` | For search engines, AI tools and the picture shown when the link is shared. |
 
@@ -782,9 +782,9 @@ the `/ (root)` folder, then **Save**.
 
 ## Roadmap
 
-- **Version 1 ✅ done:** the kit and its monitor, 39 lab programs with **Check my work**, the Hex codes tab, Inside the 8085, day and night themes, and keyboard shortcuts.
+- **Version 1 ✅ done:** the kit and its monitor, 39 lab programs with **Check my work**, the Hex codes tab, Inside the 8085, day and night themes and keyboard shortcuts.
 - **Version 2 ✅ done:** `MOV`, `COMP`, `SI/P`, `SO/P` and the two `USER` keys now work.
-- **Version 3 ✅ done:** the **Assembler** tab, with hex codes as you type, **⤵ Load into the kit** and the **Output** table.
+- **Version 3 ✅ done:** the **Assembler** tab with hex codes as you type, **⤵ Load into the kit** and the **Output** table.
 - **Next:** ideas are welcome. Use **⚑ Report a problem** at the end of the Information tab.
 
 ---

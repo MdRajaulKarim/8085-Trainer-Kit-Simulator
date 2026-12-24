@@ -1769,7 +1769,7 @@ function saveState() {
   }
   const c = kit.cpu;
   store.set(STATE_KEY, JSON.stringify({ tab: tabNow, prog: cur ? cur.id : "", from: memfrom.value, ram, saved: kit.saved,
-    cpu: { r: c.r, f: c.f, SP: c.SP, PC: c.PC }, lastStop: kit.lastStop }));
+    cpu: { r: c.r, f: c.f, SP: c.SP, PC: c.PC }, lastStop: kit.lastStop, user: kit.user }));
 }
 function saveSoon() { clearTimeout(saveSoon.t); saveSoon.t = setTimeout(saveState, 500); }
 addEventListener("pagehide", saveState);                                   // a refresh or a closed tab saves at once
@@ -1790,6 +1790,7 @@ function loadState() {
     for (const k of Object.keys(kit.cpu.f)) kit.cpu.f[k] = (c.f || {})[k] ? 1 : 0;
     kit.cpu.SP = toWord(c.SP); kit.cpu.PC = toWord(c.PC);
     kit.lastStop = st.lastStop && typeof st.lastStop.why === "string" ? st.lastStop : null;
+    kit.user = st.user;                                // the USER keys' addresses of the newer versions: not used here, only kept for them
     if (/^[0-9A-F]{1,4}$/.test(st.from)) memfrom.value = st.from;
     cur = PROGRAMS.find(p => p.id === st.prog) || null;
     sel.value = cur ? cur.id : "";
