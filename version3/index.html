@@ -184,6 +184,7 @@ const store = {
 const THEME_KEY = "kit-theme", STATE_KEY = "kit-state", ASM_KEY = "kit-asm";
 document.documentElement.dataset.theme = store.get(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 </script>
+<link rel="expect" href="#ready" blocking="render">  <!-- the first picture waits for #ready, after the last script: the page appears once, complete -->
 <style>
 :root {                                     /* day theme */
   color-scheme: light; scrollbar-color: #a2a2ac #d2d2d8;
@@ -353,8 +354,8 @@ main { display: grid; grid-template-columns: minmax(0, 680px) minmax(320px, 1fr)
 .tabs button:hover { color: var(--accent); background: rgb(var(--glow) / .07); text-shadow: 0 0 12px rgb(var(--glow) / .45); }
 .tab { display: none; padding: 14px 16px 18px; font-size: 14px; line-height: 1.45; }
 .tab.on { display: block; }
-.tab h3 { margin: 12px 0 6px; font-size: 15px; color: var(--accent); }
-.tab h3:first-child { margin-top: 0; }
+.tab h2 { margin: 12px 0 6px; font-size: 15px; color: var(--accent); }
+.tab h2:first-child { margin-top: 0; }
 .tab li { margin: 3px 0; }
 @media (max-width: 600px) { .tab { padding: 12px 12px 16px; } .tabs button { font-size: 12px; padding: 10px 7px; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -434,7 +435,7 @@ td.hex { font-family: var(--code); font-weight: 700; color: var(--accent); }
 .cpubox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
 @media (max-width: 560px) { .cpubox { grid-template-columns: 1fr; } }
 .cbox { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
-.cbox h4 { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+.cbox h2 { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
 .rrow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
 .rrow.one { grid-template-columns: 1fr; }
 .reg { border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; display: flex; justify-content: space-between; align-items: baseline; }
@@ -513,7 +514,7 @@ td.hex { font-family: var(--code); font-weight: 700; color: var(--accent); }
   .fbbtn .cap { display: inline-block; } .fbbtn .cap::first-letter { text-transform: uppercase; }
   .fbrow > * { flex: 1 1 auto; } .fbh .fbbtn { width: 100%; } }
 @container fbwrap (max-width: 295px) { .fbbtn { gap: 5px; padding: 0 6px; } }                                                /* the narrowest phones */
-.tab h3.fbh { display: flex; margin: 0; font: inherit; color: inherit; }
+.tab h2.fbh { display: flex; margin: 0; font: inherit; color: inherit; }
 .reportbox { position: relative; width: min(260px, 100%); margin: 12px 0 4px; padding: 6px; }                                         /* opens below its button */
 .reportbox, .infotip { border: 1px solid rgb(var(--glow) / .45); border-radius: 14px; background: var(--field); transform-origin: calc(var(--tip, 26px) + 6px) -8px;     /* the choices and the messages look alike */
   box-shadow: 0 16px 32px -14px var(--shadow), 0 0 20px rgb(var(--glow) / .22); animation: popin .22s cubic-bezier(.2,.9,.3,1.25); }
@@ -548,10 +549,10 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
 .cF { --c: #d81b60; --g: rgba(216,27,96,.32); }
 .cG { --c: #1e88e5; --g: rgba(30,136,229,.35); }
 .cH { --c: #f4511e; --g: rgba(244,81,30,.35); }
-.tab h3.htitle { display: table; margin: 16px 0 9px; font-size: 17px; letter-spacing: .3px; color: transparent;
+.tab h2.htitle { display: table; margin: 16px 0 9px; font-size: 17px; letter-spacing: .3px; color: transparent;
   background: linear-gradient(90deg, var(--accent) 0%, #c2185b 40%, #ff5a5f 55%, var(--accent) 100%) 0 0 / 220% 100%;
   -webkit-background-clip: text; background-clip: text; }
-.tab h3.htitle:first-child { margin-top: 0; }
+.tab h2.htitle:first-child { margin-top: 0; }
 .tab.on .htitle { animation: shimmer 1.8s ease-out backwards; }
 @keyframes shimmer { from { background-position: 100% 0; } }
 .ops, .chains { display: grid; gap: 12px; }
@@ -559,7 +560,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
 .op { padding: 10px 12px 6px 16px; box-shadow: inset 4px 0 0 var(--c), 0 6px 16px -12px rgba(40,20,80,.3); }
 .op:hover { transform: translateY(-2px); box-shadow: inset 4px 0 0 var(--c), 0 12px 24px -14px rgba(40,20,80,.4); }
 .chain:hover { box-shadow: 0 10px 24px -14px rgba(74,44,111,.4); }
-.op h4, .chain h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+.op h3, .chain h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; font-size: 15px; color: var(--ink); }
 .badge, .phase .tag { flex: none; display: grid; place-items: center; border-radius: 6px; color: #fff; background: var(--c);
   font: 800 13px/1 var(--ui); }
 .badge { width: 26px; height: 26px; }
@@ -627,7 +628,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
 .asmerr:hover, .asmerr:focus-visible { background: rgb(var(--glow) / .1); outline: none; }
 .linkish { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 #asmout td.hex { min-width: 5.2em; } #asmout td:last-child { white-space: pre-wrap; } #asmout tr.bare td { color: var(--muted); }
-#asmrun td.wait { color: var(--muted); font-style: italic; } #asmout h3 { margin-top: 26px; } #asmrun h3 { margin-top: 16px; }
+#asmrun td.wait { color: var(--muted); font-style: italic; } #asmout h2 { margin-top: 26px; } #asmrun h2 { margin-top: 16px; }
 .asmhelp { margin-top: 12px; font-size: 13px; } .asmhelp summary { cursor: pointer; font-weight: 650; color: var(--accent); } .asmhelp ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.6; }
 .btn:disabled, input:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; border-color: var(--line); }
 /* ---------- about and FAQ (end of the Information tab): plain text that search engines and AI tools can read. The About button
@@ -649,7 +650,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
 .aboutbox details p { margin: 0; padding: 0 12px 11px 30px; color: var(--q-ink); }
 .aboutbox details[open] > :not(summary) { animation: fadein .3s ease-out; }
 .pgrid { display: grid; gap: 4px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding: 0 12px 10px; }
-.pgrid h4 { margin: 8px 0 2px; font-size: 13px; color: var(--accent); }
+.pgrid h3 { margin: 8px 0 2px; font-size: 13px; color: var(--accent); }
 .pgrid ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
 /* ---------- finishing effects: short, cheap to draw, off for reduced motion ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
@@ -690,7 +691,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
     <div class="pcb">
       <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
       <div class="kithead"><div class="plate"><i></i><b>8085 Training Kit</b><i></i></div></div>
-      <div class="dispwrap"><div class="display" id="display" aria-live="polite" aria-label="kit display"></div></div>
+      <div class="dispwrap"><div class="display" id="display" role="img" aria-live="polite" aria-label="kit display"></div></div>
       <div class="keypad" id="keypad"></div>
     </div>
   </div>
@@ -708,11 +709,11 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
   </div>
 
   <div class="tab on" id="tab-how" role="tabpanel">
-    <h3 class="htitle">Operations</h3>
+    <h2 class="htitle">Operations</h2>
     <div class="ops" id="ops"></div>
-    <h3 class="htitle">Flow summary</h3>
+    <h2 class="htitle">Flow summary</h2>
     <div class="chains" id="flows"></div>
-    <h3 class="htitle">Keyboard shortcuts</h3>
+    <h2 class="htitle">Keyboard shortcuts</h2>
     <div class="tablewrap"><table class="keys">
       <tr><th>Kit key</th><th>Keyboard</th></tr>
       <tr><td>0–9, A–F</td><td><kbd>0</kbd>–<kbd>9</kbd>, <kbd>A</kbd>–<kbd>F</kbd>: small or capital letters, always entered as capitals</td></tr>
@@ -733,9 +734,9 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
 
   <div class="tab" id="tab-cpu" role="tabpanel">
     <div class="cpubox">
-      <div class="cbox"><h4>Registers</h4><div id="regs"></div></div>
+      <div class="cbox"><h2>Registers</h2><div id="regs"></div></div>
       <div class="cside">
-        <div class="cbox"><h4>Flags and others</h4><div id="others"></div></div>
+        <div class="cbox"><h2>Flags and others</h2><div id="others"></div></div>
         <div class="cbox legend"><p><i class="sw-pc"></i>Yellow = PC</p><p><i class="sw-chg"></i>Red = changed by the last run</p></div>
       </div>
     </div>
@@ -767,7 +768,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
   <div class="tab" id="tab-asm" role="tabpanel">
     <div class="row asmrow"><label for="asmorg">Start address</label><input type="text" id="asmorg" value="8000" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
       <select id="asmfrom" aria-label="Open a lab program as assembly text"></select></div>
-    <h3>Program</h3>
+    <h2>Program</h2>
     <div class="asmed"><div class="asmnum" id="asmnum" aria-hidden="true">1</div>
       <textarea id="asmsrc" rows="7" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="characters" autocorrect="off" aria-label="Your assembly program" aria-describedby="asmmsg"
         placeholder="MVI A,42H    ; put 42H in A&#10;MOV C,A      ; copy it to C&#10;STA 8050H    ; store it at 8050H&#10;HLT"></textarea>
@@ -787,7 +788,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
   </div>
 
   <div class="tab" id="tab-info" role="tabpanel">
-    <h3>Specifications</h3>
+    <h2>Specifications</h2>
     <div class="tablewrap"><table class="spec">
       <tr><td>Name</td><td>8085 Based Microprocessor Trainer Kit</td></tr>
       <tr><td>Model</td><td>LGS85L</td></tr>
@@ -801,7 +802,7 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
       <tr><td>Expansion</td><td>Ribbon-cable connectors FRC1 (50-pin) and FRC2</td></tr>
     </table></div>
 
-    <h3>Keys</h3>
+    <h2>Keys</h2>
     <div class="tablewrap"><table class="spec keysinfo">
       <tr><th>Key</th><th>What it does</th><th>Here</th></tr>
       <tr><td>0–9, A–F</td><td>Hex digits for addresses and data</td><td class="ok">Works</td></tr>
@@ -817,12 +818,12 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
       <tr><td>SO/P</td><td>Serial output: saves a block of memory as a .hex file (Intel HEX)</td><td class="ok">Works</td></tr>
       <tr><td>USER</td><td>Two keys; each runs your own program from an address it remembers</td><td class="ok">Works</td></tr>
     </table></div>
-    <h3>Feedback and versions</h3>
+    <h2>Feedback and versions</h2>
     <div class="fbwrap" id="fbwrap">
       <div class="row fbrow">
         <button class="btn fbbtn" id="reportbtn" type="button" aria-label="Report a problem" aria-expanded="false" aria-controls="reportbox"><span class="ico wave" aria-hidden="true">⚑</span><span>Report<span class="more"> a problem</span></span><span class="caret" aria-hidden="true">▾</span></button>
         <button class="btn fbbtn" id="versbtn" type="button" aria-label="Visit other versions" aria-expanded="false" aria-controls="versbox"><svg class="ico arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.2h11M10.6 2.3l2.9 2.9-2.9 2.9M13.5 10.8h-11M5.4 7.9l-2.9 2.9 2.9 2.9"/></svg><span><span class="more">Visit other </span><span class="cap">versions</span></span><span class="caret" aria-hidden="true">▾</span></button>
-        <h3 class="fbh" id="about"><button class="btn fbbtn" id="aboutbtn" type="button" aria-label="About this simulator" aria-expanded="false" aria-controls="aboutbox" aria-describedby="infotip"><span class="ico info" aria-hidden="true">ℹ&#xFE0E;</span><span>About<span class="more"> this simulator</span></span><span class="caret" aria-hidden="true">▾</span></button></h3>
+        <h2 class="fbh" id="about"><button class="btn fbbtn" id="aboutbtn" type="button" aria-label="About this simulator" aria-expanded="false" aria-controls="aboutbox" aria-describedby="infotip"><span class="ico info" aria-hidden="true">ℹ&#xFE0E;</span><span>About<span class="more"> this simulator</span></span><span class="caret" aria-hidden="true">▾</span></button></h2>
       </div>
       <div class="reportbox" id="reportbox" hidden>
         <a class="rpt" id="reportmail" href="#" rel="noopener" aria-describedby="infotip"><span class="rico" aria-hidden="true">✉</span><b>Gmail</b></a>
@@ -833,8 +834,8 @@ table.keys td:first-child, table.spec td:first-child { white-space: nowrap; font
     <div class="aboutbox" id="aboutbox" role="region" aria-labelledby="aboutbtn">
       <p>The 8085 Trainer Kit Simulator is a free online simulator of an 8085 microprocessor trainer kit (model LGS85L). Key in hex codes on its 28-key keypad, or type assembly language and let the assembler find the hex codes. Run programs at full speed or one step at a time, and read the results on the red seven-segment display and in the registers, flags and memory, the same way you do on the kit in a college lab. It is one HTML file: nothing to install, and it works offline.</p>
       <ul class="feat"><li>A 28-key keypad and a red seven-segment display, like the trainer kit in the lab</li><li>A full 8085 CPU: all 246 instructions, the registers and the flags</li><li>Inside the 8085: live registers, flags and memory, with the last run&#x27;s changes marked</li><li>39 ready lab programs, each with its hex codes, keys to press and a Check my work button</li><li>An 8085 assembler: type MVI A,42H, see the hex codes and where the output is stored, and load the program into the kit</li><li>A searchable table of every 8085 hex code (opcode) that keys a code straight into the kit</li><li>Every kit key works, including MOV, COMP, SI/P, SO/P and the two USER keys</li><li>Keyboard shortcuts for every key, and day and night themes</li><li>One HTML file: no install, works offline and keeps your work after a refresh</li></ul>
-      <details><summary>The 39 lab programs</summary><div class="pgrid"><div><h4>Exp 1: data transfer</h4><ul><li>1A · Store 8-bit data in a register</li><li>1B · Store the accumulator in a register</li><li>1C · Memory to accumulator to register (direct addressing)</li><li>1D · Memory to accumulator to register (indirect addressing)</li><li>1E · Two memory locations into D and E</li><li>1F · Store the accumulator in memory</li><li>1G · Two memory locations into a register pair, lower byte back to memory</li></ul></div><div><h4>Exp 2: 8-bit sum</h4><ul><li>2A · Add two 8-bit hex numbers, 8-bit sum (memory)</li><li>2B · Add two BCD numbers, 8-bit sum (memory)</li><li>2C · Add two 8-bit hex numbers, 8-bit sum (registers)</li><li>2D · Add two BCD numbers, 8-bit sum (registers)</li></ul></div><div><h4>Exp 3: 16-bit sum</h4><ul><li>3A · Add two 8-bit hex numbers, 16-bit sum</li><li>3B · Add two BCD numbers, 16-bit sum</li></ul></div><div><h4>Exp 4: complements</h4><ul><li>4A · 1&#x27;s complement of an 8-bit number</li><li>4B · 2&#x27;s complement of an 8-bit number (direct addressing)</li><li>4C (8-bit) · 1&#x27;s and 2&#x27;s complement in one program (8-bit)</li><li>4C · 1&#x27;s and 2&#x27;s complement of a 16-bit number</li></ul></div><div><h4>Exp 5: compare two numbers</h4><ul><li>5A · Largest of two 8-bit numbers</li><li>5B · Smallest of two 8-bit numbers</li><li>5C · Largest of two 16-bit numbers</li><li>5D · Smallest of two 16-bit numbers</li></ul></div><div><h4>Exp 6: array largest/smallest</h4><ul><li>6A · Largest number in an array of four</li><li>6B · Smallest number in an array of four</li></ul></div><div><h4>Exp 7: block move, parity</h4><ul><li>7A · Move a block of data</li><li>7B · Even or odd parity (EEH or 00H)</li></ul></div><div><h4>Exp 8: conversions</h4><ul><li>8A · Hexadecimal to decimal (BCD)</li><li>8B · Decimal (BCD) to hexadecimal</li></ul></div><div><h4>Exp 9: sum of array</h4><ul><li>9A · Sum of an array, 8-bit sum</li><li>9B · Sum of an array, 16-bit sum</li></ul></div><div><h4>Exp 10: sorting</h4><ul><li>10A · Sort six numbers in ascending order</li><li>10B · Sort six numbers in descending order</li></ul></div><div><h4>Extra programs</h4><ul><li>X1 · Subtract two 8-bit numbers (with borrow)</li><li>X2 · Add two 16-bit numbers (DAD)</li><li>X3 · Multiply two 8-bit numbers (repeated addition)</li><li>X4 · Divide two 8-bit numbers (repeated subtraction)</li><li>X5 · Mask the lower and upper nibbles</li><li>X6 · Combine two nibbles into one byte</li><li>X7 · Multiply by 2 using bit rotation</li><li>X8 · Count the 1s in a byte</li></ul></div></div></details>
-      <h3 id="faq">Frequently asked questions</h3>
+      <details><summary>The 39 lab programs</summary><div class="pgrid"><div><h3>Exp 1: data transfer</h3><ul><li>1A · Store 8-bit data in a register</li><li>1B · Store the accumulator in a register</li><li>1C · Memory to accumulator to register (direct addressing)</li><li>1D · Memory to accumulator to register (indirect addressing)</li><li>1E · Two memory locations into D and E</li><li>1F · Store the accumulator in memory</li><li>1G · Two memory locations into a register pair, lower byte back to memory</li></ul></div><div><h3>Exp 2: 8-bit sum</h3><ul><li>2A · Add two 8-bit hex numbers, 8-bit sum (memory)</li><li>2B · Add two BCD numbers, 8-bit sum (memory)</li><li>2C · Add two 8-bit hex numbers, 8-bit sum (registers)</li><li>2D · Add two BCD numbers, 8-bit sum (registers)</li></ul></div><div><h3>Exp 3: 16-bit sum</h3><ul><li>3A · Add two 8-bit hex numbers, 16-bit sum</li><li>3B · Add two BCD numbers, 16-bit sum</li></ul></div><div><h3>Exp 4: complements</h3><ul><li>4A · 1&#x27;s complement of an 8-bit number</li><li>4B · 2&#x27;s complement of an 8-bit number (direct addressing)</li><li>4C (8-bit) · 1&#x27;s and 2&#x27;s complement in one program (8-bit)</li><li>4C · 1&#x27;s and 2&#x27;s complement of a 16-bit number</li></ul></div><div><h3>Exp 5: compare two numbers</h3><ul><li>5A · Largest of two 8-bit numbers</li><li>5B · Smallest of two 8-bit numbers</li><li>5C · Largest of two 16-bit numbers</li><li>5D · Smallest of two 16-bit numbers</li></ul></div><div><h3>Exp 6: array largest/smallest</h3><ul><li>6A · Largest number in an array of four</li><li>6B · Smallest number in an array of four</li></ul></div><div><h3>Exp 7: block move, parity</h3><ul><li>7A · Move a block of data</li><li>7B · Even or odd parity (EEH or 00H)</li></ul></div><div><h3>Exp 8: conversions</h3><ul><li>8A · Hexadecimal to decimal (BCD)</li><li>8B · Decimal (BCD) to hexadecimal</li></ul></div><div><h3>Exp 9: sum of array</h3><ul><li>9A · Sum of an array, 8-bit sum</li><li>9B · Sum of an array, 16-bit sum</li></ul></div><div><h3>Exp 10: sorting</h3><ul><li>10A · Sort six numbers in ascending order</li><li>10B · Sort six numbers in descending order</li></ul></div><div><h3>Extra programs</h3><ul><li>X1 · Subtract two 8-bit numbers (with borrow)</li><li>X2 · Add two 16-bit numbers (DAD)</li><li>X3 · Multiply two 8-bit numbers (repeated addition)</li><li>X4 · Divide two 8-bit numbers (repeated subtraction)</li><li>X5 · Mask the lower and upper nibbles</li><li>X6 · Combine two nibbles into one byte</li><li>X7 · Multiply by 2 using bit rotation</li><li>X8 · Count the 1s in a byte</li></ul></div></div></details>
+      <h2 id="faq">Frequently asked questions</h2>
       <details><summary>What is the 8085 Trainer Kit Simulator?</summary><p>A free online simulator of an 8085 microprocessor trainer kit (model LGS85L). You key in hex codes on its 28-key keypad, run the program and read the result on the red seven-segment display and in the registers, flags and memory, just like on the kit in a college lab.</p></details>
       <details><summary>Do I need to install anything?</summary><p>No. It runs in any current browser on a computer, tablet or phone. The whole simulator is one HTML file, so it keeps working offline once it has loaded, and you can download it from GitHub.</p></details>
       <details><summary>How do I enter and run a program?</summary><p>Press RST, SUB, ENTER, ENTER, type the start address (for example 8000) and press ENTER. Type each hex code and press ENTER after it. To run it, press ESC, EXE, ENTER, ENTER, type the start address and press ENTER.</p></details>
@@ -1995,12 +1996,12 @@ function drawProg() {
   const regOut = Object.keys(p.expect).some(isLetter);                 // a letter: a register; a number: an address
   v.innerHTML = `
     <p class="q">${p.q}</p>
-    <h3>Program</h3>${table(["Address", "Hex", "Instruction"], code)}
-    ${data.length ? `<h3>Data to enter</h3>${table(["Address", "Data"], data)}` : ""}
-    <h3>Expected output</h3><p>${p.output.replace(/\n/g, "<br>")}</p>
+    <h2>Program</h2>${table(["Address", "Hex", "Instruction"], code)}
+    ${data.length ? `<h2>Data to enter</h2>${table(["Address", "Data"], data)}` : ""}
+    <h2>Expected output</h2><p>${p.output.replace(/\n/g, "<br>")}</p>
     ${regOut ? `<div class="note">Tip: the answer is in a register. If your lab kit does not show it after HLT, key <b>CF</b> (RST 1) in place of the last <b>76</b> (HLT).</div>` : ""}
     ${p.note ? `<p class="small">${p.note}</p>` : ""}
-    <h3>Keys to press</h3><div class="keyseq">${keyList(p).map(k => k === "|" ? "<br>" : keyChip(k)).join("")}</div>
+    <h2>Keys to press</h2><div class="keyseq">${keyList(p).map(k => k === "|" ? "<br>" : keyChip(k)).join("")}</div>
     <div class="row"><button class="btn primary" id="chk">Check my work</button><button class="btn" id="fill">Fill memory for me</button>
       <span class="small">Check after you have entered and run it.</span></div>
     <div class="result" id="chkout"></div>`;
@@ -2100,7 +2101,7 @@ function drawOut() {
   const rows = inMem ? o.mem.slice(0, 20).map(r => `<tr><td class="mono">${span(r.from, r.to)}</td>${val(r.v)}<td>${who(r.by - 1)}</td></tr>`)
     : o.reg.map(([n, v]) => `<tr><td class="mono">${n}</td>${val([v])}</tr>`);
   const cells = () => [...asmRun.querySelectorAll(".val")], was = cells().map(c => c.textContent);
-  setHtml(asmRun, rows.length ? `<h3>Output</h3>` + table(inMem ? ["Stored at", "Value", "By"] : ["Register", "Value"], rows) + (more > 0 ? `<div class="small">and ${howMany(more, "more place")}</div>` : "") : "");
+  setHtml(asmRun, rows.length ? `<h2>Output</h2>` + table(inMem ? ["Stored at", "Value", "By"] : ["Register", "Value"], rows) + (more > 0 ? `<div class="small">and ${howMany(more, "more place")}</div>` : "") : "");
   cells().forEach((c, i) => { if (was.length && c.textContent !== was[i] && !c.classList.contains("wait")) fx(c, "glow"); });   // a value came in
 }
 function numberAsm() {                                 // the box grows with the text, so every number stands beside its line
@@ -2121,7 +2122,7 @@ function drawAsm(extra = "") {                         // assemble the text, the
   const notes = r.notes.slice(0, 6).map(e => `<div class="noteline"><b>Line ${e.line}:</b> ${escText(e.msg)}</div>`);
   asmMsg.innerHTML = extra + (r.ok ? `<div class="okline">✓ ${r.instructions ? howMany(r.instructions, "instruction") + ", " : ""}${howMany(r.bytes.length, "byte")}: ${spans(r.bytes)}</div>`
     : errs.join("") || `<div class="small">Type a program, or open one of the ${PROGRAMS.length} lab programs. The hex codes appear below as you type.</div>`) + notes.join("");
-  $("asmout").innerHTML = r.rows.length ? `<h3>Programming details</h3>` + table(["Address", "Hex", "Instruction"], r.rows.map(x =>
+  $("asmout").innerHTML = r.rows.length ? `<h2>Programming details</h2>` + table(["Address", "Hex", "Instruction"], r.rows.map(x =>
     `<tr${x.bytes.length ? "" : ' class="bare"'}><td class="mono">${H4(x.addr)}</td><td class="hex">${x.bytes.map(H2).join(" ")}</td><td class="mono">${escText(x.text)}</td></tr>`)) : "";
   $("asmload").disabled = !r.ok;
   r.key = keyOf(r.bytes, r.entry);
@@ -2233,8 +2234,8 @@ const FLOWS = [["Memory", [["A", RUN], ["B", OPEN + "[memory location]"]]],
 const fmt = s => s.replace(/\{([^}]+)\}/g, '<span class="k">$1</span>').replace(/`([^`]+)`/g, '<span class="led">$1</span>')
   .replace(/\[([^\]]+)\]/g, '<span class="slot">$1</span>').replace(/ → /g, ' <i class="ar">→</i> ');
 $("ops").innerHTML = OPS.map(([tag, title, steps], i) => `<section class="op c${tag}" style="--i:${i}">` +
-  `<h4 aria-label="${tag}. ${title}"><span class="badge">${tag}</span>${title}</h4><ol class="flow" style="--steps:${steps.length}">${steps.map((s, n) => `<li style="--n:${n}">${fmt(s)}</li>`).join("")}</ol></section>`).join("");
-$("flows").innerHTML = FLOWS.map(([name, phases]) => `<div class="chain"><h4>${name}</h4>` +
+  `<h3 aria-label="${tag}. ${title}"><span class="badge">${tag}</span>${title}</h3><ol class="flow" style="--steps:${steps.length}">${steps.map((s, n) => `<li style="--n:${n}">${fmt(s)}</li>`).join("")}</ol></section>`).join("");
+$("flows").innerHTML = FLOWS.map(([name, phases]) => `<div class="chain"><h3>${name}</h3>` +
   phases.map(([tag, s], n) => `<div class="phase c${tag}"><span class="tag">${tag}</span>${fmt((n ? " → " : "") + s)}</div>`).join("") + "</div>").join("");
 const chase = chain => chain.querySelectorAll(".k, .slot").forEach((c, n) => fx(c, "chase", n * 55));
 const inView = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) chase(e.target); }), { threshold: .5 });
@@ -2639,5 +2640,6 @@ loadState(); loadAsm();
 drawProg(); drawAsm();
 showTab(tabNow);
 </script>
+<span id="ready" hidden></span>
 </body>
 </html>

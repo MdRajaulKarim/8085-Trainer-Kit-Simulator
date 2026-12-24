@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 0v32M13 0v32M19 0v32M25 0v32M0 7h32M0 13h32M0 19h32M0 25h32' stroke='%239aa3ab' stroke-width='2'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='%2315101f' stroke='%23e2bb86' stroke-width='2'/%3E%3Cpath d='M7 9h6v14H7zM7 15h6M25 9h-6v6h6v8h-6' fill='none' stroke='%23ff3b30' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://mdrajaulkarim.github.io/8085-Trainer-Kit-Simulator/">
 <title>Version 2 · 8085 Training Kit (practice simulator)</title>
+<meta name="description" content="Version 2 of the free online 8085 trainer kit simulator: every key of the kit works, including MOV, COMP, SI/P, SO/P and USER. 39 lab programs, all 246 opcodes.">
 <meta name="claude:search" content="An interactive 8085 microprocessor training kit simulator: a wooden case with a green circuit board, a red seven-segment LED display and a 28-key keypad. You key in hex codes, run programs and read registers and memory the way you would on a lab trainer kit, then check 39 lab programs, and read the device information of the real trainer kit. Also called an 8085 trainer kit emulator or microprocessor kit simulator.">
 <script>
 /* kept in the browser until its site data (cache) is cleared; a browser that refuses storage simply keeps nothing */
@@ -17,6 +18,7 @@ const store = {
 const THEME_KEY = "kit-theme", STATE_KEY = "kit-state";
 document.documentElement.dataset.theme = store.get(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 </script>
+<link rel="expect" href="#ready" blocking="render">  <!-- the first picture waits for #ready, after the last script: the page appears once, complete -->
 <style>
 :root {                                     /* day theme */
   color-scheme: light;
@@ -190,8 +192,8 @@ main { display: grid; grid-template-columns: minmax(0, 680px) minmax(320px, 1fr)
 .tabs button:hover { color: var(--accent); background: rgb(var(--glow) / .07); text-shadow: 0 0 12px rgb(var(--glow) / .45); }
 .tab { display: none; padding: 14px 16px 18px; font-size: 14px; line-height: 1.45; }
 .tab.on { display: block; }
-.tab h3 { margin: 12px 0 6px; font-size: 15px; color: var(--accent); }
-.tab h3:first-child { margin-top: 0; }
+.tab h2 { margin: 12px 0 6px; font-size: 15px; color: var(--accent); }
+.tab h2:first-child { margin-top: 0; }
 .tab li { margin: 3px 0; }
 @media (max-width: 600px) { .tab { padding: 12px 12px 16px; } .tabs button { font-size: 12px; padding: 10px 7px; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -289,7 +291,7 @@ td.hex { font-family: Consolas, monospace; font-weight: 700; color: var(--accent
 .cpubox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
 @media (max-width: 560px) { .cpubox { grid-template-columns: 1fr; } }
 .cbox { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
-.cbox h4 { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+.cbox h2 { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
 .rrow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
 .rrow.one { grid-template-columns: 1fr; }
 .reg { border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; display: flex; justify-content: space-between; align-items: baseline; }
@@ -402,10 +404,10 @@ table.keysinfo td.no { color: var(--bad); font-weight: 700; white-space: nowrap;
 .cE { --c: #00897b; --g: rgba(0,137,123,.35); }
 .cF { --c: #d81b60; --g: rgba(216,27,96,.32); }
 .cG { --c: #1e88e5; --g: rgba(30,136,229,.35); }
-.tab h3.htitle { display: table; margin: 16px 0 9px; font-size: 17px; letter-spacing: .3px; color: transparent;
+.tab h2.htitle { display: table; margin: 16px 0 9px; font-size: 17px; letter-spacing: .3px; color: transparent;
   background: linear-gradient(90deg, var(--accent) 0%, #c2185b 40%, #ff5a5f 55%, var(--accent) 100%) 0 0 / 220% 100%;
   -webkit-background-clip: text; background-clip: text; }
-.tab h3.htitle:first-child { margin-top: 0; }
+.tab h2.htitle:first-child { margin-top: 0; }
 .tab.on .htitle { animation: shimmer 1.8s ease-out backwards; }
 @keyframes shimmer { from { background-position: 100% 0; } }
 .ops, .chains { display: grid; gap: 12px; }
@@ -413,7 +415,7 @@ table.keysinfo td.no { color: var(--bad); font-weight: 700; white-space: nowrap;
 .op { padding: 10px 12px 6px 16px; box-shadow: inset 4px 0 0 var(--c), 0 6px 16px -12px rgba(40,20,80,.3); }
 .op:hover { transform: translateY(-2px); box-shadow: inset 4px 0 0 var(--c), 0 12px 24px -14px rgba(40,20,80,.4); }
 .chain:hover { box-shadow: 0 10px 24px -14px rgba(74,44,111,.4); }
-.op h4, .chain h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+.op h3, .chain h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; font-size: 15px; color: var(--ink); }
 .badge, .phase .tag { flex: none; display: grid; place-items: center; border-radius: 6px; color: #fff; background: var(--c);
   font: 800 13px/1 "Segoe UI", Arial, sans-serif; }
 .badge { width: 26px; height: 26px; }
@@ -496,7 +498,7 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
     <div class="pcb">
       <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
       <div class="kithead"><div class="plate"><i></i><b>8085 Training Kit</b><i></i></div></div>
-      <div class="dispwrap"><div class="display" id="display" aria-live="polite" aria-label="kit display"></div></div>
+      <div class="dispwrap"><div class="display" id="display" role="img" aria-live="polite" aria-label="kit display"></div></div>
       <div class="keypad" id="keypad"></div>
     </div>
   </div>
@@ -513,11 +515,11 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
   </div>
 
   <div class="tab on" id="tab-how" role="tabpanel">
-    <h3 class="htitle">Operations</h3>
+    <h2 class="htitle">Operations</h2>
     <div class="ops" id="ops"></div>
-    <h3 class="htitle">Flow summary</h3>
+    <h2 class="htitle">Flow summary</h2>
     <div class="chains" id="flows"></div>
-    <h3 class="htitle">Keyboard shortcuts</h3>
+    <h2 class="htitle">Keyboard shortcuts</h2>
     <div class="tablewrap"><table class="keys">
       <tr><th>Kit key</th><th>Keyboard</th></tr>
       <tr><td>0–9, A–F</td><td><kbd>0</kbd>–<kbd>9</kbd>, <kbd>A</kbd>–<kbd>F</kbd>: small or capital letters, always entered as capitals</td></tr>
@@ -538,9 +540,9 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
 
   <div class="tab" id="tab-cpu" role="tabpanel">
     <div class="cpubox">
-      <div class="cbox"><h4>Registers</h4><div id="regs"></div></div>
+      <div class="cbox"><h2>Registers</h2><div id="regs"></div></div>
       <div class="cside">
-        <div class="cbox"><h4>Flags and others</h4><div id="others"></div></div>
+        <div class="cbox"><h2>Flags and others</h2><div id="others"></div></div>
         <div class="cbox legend"><p><i class="sw-pc"></i>Yellow = PC</p><p><i class="sw-chg"></i>Red = changed by the last run</p></div>
       </div>
     </div>
@@ -571,7 +573,7 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
 
 
   <div class="tab" id="tab-info" role="tabpanel">
-    <h3>Specifications</h3>
+    <h2>Specifications</h2>
     <div class="tablewrap"><table class="spec">
       <tr><td>Name</td><td>8085 Based Microprocessor Trainer Kit</td></tr>
       <tr><td>Model</td><td>LGS85L</td></tr>
@@ -585,7 +587,7 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
       <tr><td>Expansion</td><td>Ribbon-cable connectors FRC1 (50-pin) and FRC2</td></tr>
     </table></div>
 
-    <h3>Keys</h3>
+    <h2>Keys</h2>
     <div class="tablewrap"><table class="spec keysinfo">
       <tr><th>Key</th><th>What it does</th><th>Here</th></tr>
       <tr><td>0–9, A–F</td><td>Hex digits for addresses and data</td><td class="yes">Works</td></tr>
@@ -601,7 +603,7 @@ select:hover, input[type=text]:hover { border-color: var(--accent); box-shadow: 
       <tr><td>SO/P</td><td>Serial output: saves a block of memory as a .hex file (Intel HEX)</td><td class="yes">Works</td></tr>
       <tr><td>USER</td><td>Two keys; each runs your own program from an address it remembers</td><td class="yes">Works</td></tr>
     </table></div>
-    <h3>Feedback and versions</h3>
+    <h2>Feedback and versions</h2>
     <div class="fbwrap" id="reportwrap">
       <div class="row fbrow">
         <button class="btn fbbtn" id="reportbtn" type="button" aria-label="Report a problem" aria-expanded="false" aria-controls="reportbox"><span class="ico flag" aria-hidden="true">⚑</span><span>Report<span class="more"> a problem</span></span><span class="caret" aria-hidden="true">▾</span></button>
@@ -1487,12 +1489,12 @@ function drawProg() {
   const regOut = Object.keys(p.expect).some(isReg);
   v.innerHTML = `
     <p class="q">${p.q}</p>
-    <h3>Program</h3>${table(["Address", "Hex", "Instruction"], code)}
-    ${data.length ? `<h3>Data to enter</h3>${table(["Address", "Data"], data)}` : ""}
-    <h3>Expected output</h3><p>${p.output.replace(/\n/g, "<br>")}</p>
+    <h2>Program</h2>${table(["Address", "Hex", "Instruction"], code)}
+    ${data.length ? `<h2>Data to enter</h2>${table(["Address", "Data"], data)}` : ""}
+    <h2>Expected output</h2><p>${p.output.replace(/\n/g, "<br>")}</p>
     ${regOut ? `<div class="note">Tip: the answer is in a register. If your lab kit does not show it after HLT, key <b>CF</b> (RST 1) in place of the last <b>76</b> (HLT).</div>` : ""}
     ${p.note ? `<p class="small">${p.note}</p>` : ""}
-    <h3>Keys to press</h3><div class="keyseq">${keyList(p).map(k => k === "|" ? "<br>" : keyChip(k)).join("")}</div>
+    <h2>Keys to press</h2><div class="keyseq">${keyList(p).map(k => k === "|" ? "<br>" : keyChip(k)).join("")}</div>
     <div class="row"><button class="btn primary" id="chk">Check my work</button><button class="btn" id="fill">Fill memory for me</button>
       <span class="small">Check after you have entered and run it.</span></div>
     <div class="result" id="chkout"></div>`;
@@ -1553,8 +1555,8 @@ const FLOWS = [["Memory", [["A", RUN], ["B", "{RST} → {SUB} → {Enter} → {E
 const fmt = s => s.replace(/\{([^}]+)\}/g, '<span class="k">$1</span>').replace(/`([^`]+)`/g, '<span class="led">$1</span>')
   .replace(/\[([^\]]+)\]/g, '<span class="slot">$1</span>').replace(/ → /g, ' <i class="ar">→</i> ');
 $("ops").innerHTML = OPS.map(([tag, title, steps], i) => `<section class="op c${tag}" style="--i:${i}">` +
-  `<h4 aria-label="${tag}. ${title}"><span class="badge">${tag}</span>${title}</h4><ol class="flow" style="--steps:${steps.length}">${steps.map((s, n) => `<li style="--n:${n}">${fmt(s)}</li>`).join("")}</ol></section>`).join("");
-$("flows").innerHTML = FLOWS.map(([name, phases]) => `<div class="chain"><h4>${name}</h4>` +
+  `<h3 aria-label="${tag}. ${title}"><span class="badge">${tag}</span>${title}</h3><ol class="flow" style="--steps:${steps.length}">${steps.map((s, n) => `<li style="--n:${n}">${fmt(s)}</li>`).join("")}</ol></section>`).join("");
+$("flows").innerHTML = FLOWS.map(([name, phases]) => `<div class="chain"><h3>${name}</h3>` +
   phases.map(([tag, s], n) => `<div class="phase c${tag}"><span class="tag">${tag}</span>${fmt((n ? " → " : "") + s)}</div>`).join("") + "</div>").join("");
 const chase = chain => chain.querySelectorAll(".k, .slot").forEach((c, n) => fx(c, "chase", n * 55));
 const inView = window.IntersectionObserver && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) chase(e.target); }), { threshold: .5 });
@@ -1937,5 +1939,6 @@ loadState();
 drawProg();
 showTab(tabNow);
 </script>
+<span id="ready" hidden></span>
 </body>
 </html>
