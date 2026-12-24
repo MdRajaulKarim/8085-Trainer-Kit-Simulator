@@ -94,7 +94,7 @@ Everything runs in your browser from one HTML file. Nothing is downloaded and no
 | 💾 **Keeps your work** | After a refresh you are back on the same tab, lab program and memory view, with your memory and registers. |
 | 🌗 **Day and night** | An animated sun and moon switch in the header. The page remembers your choice. |
 | ✨ **Friendly effects** | The tab panel's border glows and pulses on every tab switch, the active tab's underline slides across, buttons glow on hover and focus and light runs to the byte you point at in the memory table. |
-| 📱 **Any screen** | Phone, tablet and desktop, touch and mouse, full keyboard control on a large screen the kit stays in view while you scroll. |
+| 📱 **Any screen** | Phone, tablet and desktop, touch and mouse, full keyboard control. On a large screen the kit stays in view while you scroll. |
 | ⚡ **Fast** | About 1 ms per key press, programs run up to 60,000 instructions per frame. |
 
 ## Quick start
